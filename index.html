@@ -266,6 +266,9 @@ footer .legal{max-width:70ch}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>/* safety net: if a script on the page fails, show every section anyway */
+window.addEventListener('error',function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})});
+setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},3000);</script>
 </head>
 <body>
 
@@ -649,6 +652,8 @@ try{fetch('https://api.github.com/repos/mamesj/fulldex/releases?per_page=100').t
   if(total>999){var e=$('dlCount');e.hidden=false;e.textContent=total.toLocaleString('en-GB')+' downloads';if(RM||document.visibilityState!=='visible')return;var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(total*k).toLocaleString('en-GB')+' downloads';if(k<1&&!RM)requestAnimationFrame(step);else e.textContent=total.toLocaleString('en-GB')+' downloads'})(t0)}
 }).catch(function(){})}catch(e){}
 })();
+
+window.FD_OK=1;
 </script>
 <script>
 (function(){
