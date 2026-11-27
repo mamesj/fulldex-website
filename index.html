@@ -334,7 +334,7 @@ footer .legal{max-width:70ch}
         <span class="eyebrow">3DS at 60 fps &middot; in widescreen &middot; a first</span>
         <h2 class="title">The 3DS games at 60&nbsp;fps, on one big screen.</h2>
         <p class="lede">FullDex is the first to play Omega Ruby, Alpha Sapphire, X, Y, Ultra Sun and Ultra Moon natively in widescreen and at 60&nbsp;fps, smoothed from the games’ own 30: sharp 3D up to 4K, one screen or two, and battles that fill the whole picture. In beta on Windows, Linux and the Steam Deck, Android and Switch, with the Mac being tested now.</p>
-        <div class="seg" role="group" aria-label="3DS clips" id="ttabs"></div>
+        <div class="seg" role="group" aria-label="3DS games" id="ttabs"></div>
         <p class="nowtext" id="ttext"></p>
         <div class="cta" style="margin-top:18px"><a class="btn primary" href="#download">Get the 3DS beta</a></div>
       </div>
@@ -612,13 +612,12 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
 function tick(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}tick();setInterval(tick,30000);
 
 /* ---------- 3DS ---------- */
-var TT=[{k:'Groudon',clip:'/assets/n3/groudon.mp4',t:'Omega Ruby: Groudon wakes in the Cave of Origin, in widescreen at 1080p.'},
- {k:'Horde battle',clip:'/assets/n3/horde.mp4',t:'X: a horde of five wild Durant against Rayquaza, every one of them on screen.'},
- {k:'Elite Four',clip:'/assets/n3/drake.mp4',t:'Omega Ruby: Drake of the Elite Four, from his challenge to sending out Groudon.'},
- {k:'Double battle',clip:'/assets/n3/double.mp4',t:'X: a double battle, the field and both sides in one wide picture.'}];
+var TT=[{k:'Omega Ruby & Alpha Sapphire',clip:'/assets/n3/groudon.mp4',poster:'/assets/n3/groudon.jpg',t:'Omega Ruby: Groudon wakes in the Cave of Origin, at 60 fps in widescreen.'},
+ {k:'X & Y',clip:'/assets/games/xy.mp4',poster:'/assets/games/xy.jpg',t:'X: through the grass on Route 18 into a wild Graveler, with battle buttons made for one screen.'},
+ {k:'Ultra Sun & Ultra Moon',clip:'/assets/games/usum.mp4',poster:'/assets/games/usum.jpg',t:'Ultra Moon: into the tall grass on Poni Island and a wild Pelipper, the whole battle in one wide picture.'}];
 var twin=$('twin'),tvid=el('video');tvid.muted=true;tvid.playsInline=true;tvid.setAttribute('playsinline','');twin.appendChild(tvid);
 var tauto=true,tcur=0;
-function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);tvid.poster=h.clip.replace('.mp4','.jpg');tvid.src=h.clip;tvid.play().catch(function(){});$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
+function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);tvid.poster=h.poster;tvid.src=h.clip;tvid.play().catch(function(){});$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
 tvid.addEventListener('ended',function(){if(tauto)ttab(TT[(tcur+1)%TT.length],true)});
 TT.forEach(function(h){var b=el('button');b.type='button';b.dataset.k=h.k;b.textContent=h.k;b.addEventListener('click',function(){ttab(h)});$('ttabs').appendChild(b)});
 ttab(TT[0],true);
