@@ -1,14 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | FullDex</title>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<meta name="description" content="How FullDex handles your data, including cloud saves through your own Google Drive.">
 <style>
-body{margin:0;background:#0d1017;color:white;font-family:Arial,sans-serif;line-height:1.8}
+body{margin:0;background:#0d1017;color:#fff;font-family:Arial,sans-serif;line-height:1.8}
 header,footer{padding:24px;border-bottom:1px solid #333}
+footer{border-bottom:0;border-top:1px solid #333}
+h2{font-size:22px;margin:40px 0 8px}
 main{max-width:850px;margin:50px auto;padding:24px}
 p,li{color:#c1c7d2}
 a{color:#8fb3ff}
@@ -17,25 +18,116 @@ a{color:#8fb3ff}
 <body>
 <header><a href="/">FullDex</a></header>
 <main id="policy">
-<h1>Privacy Policy</h1>
-<p>Loading privacy policy...</p>
+<h1>FullDex Privacy Policy</h1>
+<p>Last updated: 7 November 2026</p>
+<h2>1. Introduction</h2>
+<p>FullDex is an independent, open-source gaming application that allows users to play supported games using their own legally obtained game files.</p>
+<p>This Privacy Policy explains how FullDex handles information when users access its features, including local game saves, optional Google Drive cloud saves, music playback, RetroAchievements and bug reporting.</p>
+<p>FullDex is developed and maintained as an independent, community-driven project.</p>
+<p>Official repository: <a href="https://github.com/mamesj/fulldex">https://github.com/mamesj/fulldex</a></p>
+<h2>2. Local Game Data</h2>
+<p>FullDex stores certain information locally on your device to provide its core functionality. This may include:</p>
+<ul>
+<li>Game save files and save states.</li>
+<li>Application settings and preferences.</li>
+<li>Game library information and metadata.</li>
+<li>User-provided ROM files and artwork.</li>
+<li>Diagnostic logs.</li>
+<li>Music player preferences and configured media sources.</li>
+</ul>
+<p>Locally stored information remains on your device unless you choose to use a feature that transfers it elsewhere, such as cloud saving or submitting a bug report.</p>
+<p>FullDex does not require a Google account for local gameplay.</p>
+<h2>3. Google Drive Cloud Saves</h2>
+<p>FullDex provides an optional Google Drive integration that allows users to back up, restore and, where supported, synchronise game save files.</p>
+<p>When you connect your Google account, FullDex requests the Google Drive permissions displayed during the OAuth authorisation process.</p>
+<p>These permissions are used to provide cloud-save functionality, including:</p>
+<ul>
+<li>Uploading game save files to Google Drive.</li>
+<li>Downloading previously backed-up game saves.</li>
+<li>Managing cloud-save files as necessary for backup and restoration.</li>
+<li>Synchronising supported game progress between compatible devices.</li>
+</ul>
+<p>FullDex uses Google's OAuth authorisation process and does not request your Google account password.</p>
+<p>Google Drive integration is optional. Users can play games and maintain local saves without connecting a Google account.</p>
+<p>FullDex does not sell Google user data, use it for advertising or use it to train artificial intelligence models.</p>
+<p>Google user data accessed through this integration is intended solely to provide and maintain the user-requested cloud-save functionality.</p>
+<p>FullDex's use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements where applicable.</p>
+<p>The exact permissions requested, authentication-token storage and cloud-save data flow must match the released application's implementation.</p>
+<h2>4. Google Account Access and Revocation</h2>
+<p>You can disconnect FullDex from your Google account at any time by visiting:</p>
+<p>https://myaccount.google.com/connections</p>
+<p>Revoking access prevents FullDex from performing further authorised Google Drive operations unless you reconnect.</p>
+<p>Revoking access does not automatically delete cloud-save files already stored in Google Drive.</p>
+<p>Users can manage and delete their cloud-save files through the applicable Google Drive storage controls.</p>
+<h2>5. Music Player and Media Sources</h2>
+<p>FullDex includes an optional music player that allows users to play audio from supported media sources.</p>
+<p>Depending on the source selected, FullDex may access:</p>
+<ul>
+<li>Local audio files selected by the user.</li>
+<li>Audio streams or files retrieved from external media URLs.</li>
+<li>Media source information necessary to provide playback.</li>
+<li>Playback settings and preferences stored locally.</li>
+</ul>
+<p>When users play audio from an external media source, the provider may receive information necessary to deliver the content, such as network requests, IP addresses and requested media URLs.</p>
+<p>External providers may process information according to their own privacy policies.</p>
+<p>FullDex does not sell users' music libraries or listening information.</p>
+<p>Users are responsible for ensuring they have the necessary rights or permissions to access and play their selected media.</p>
+<p>The music player is optional and does not require Google Drive cloud-save access.</p>
+<h2>6. RetroAchievements</h2>
+<p>FullDex may integrate with RetroAchievements to provide optional achievement tracking and related gameplay features.</p>
+<p>When users enable this integration, relevant account and gameplay information may be exchanged with RetroAchievements to authenticate users and provide achievement functionality.</p>
+<p>RetroAchievements is an independent third-party service and operates according to its own privacy practices.</p>
+<p>Website: https://retroachievements.org</p>
+<h2>7. Bug Reports and Diagnostic Information</h2>
+<p>Users may submit bug reports through GitHub Issues or supported in-app reporting features.</p>
+<p>Depending on the reporting method and information supplied, reports may contain:</p>
+<ul>
+<li>Application version and operating system.</li>
+<li>Device information.</li>
+<li>Error messages and diagnostic logs.</li>
+<li>Screenshots.</li>
+<li>Optional game save files.</li>
+<li>User-provided descriptions of technical problems.</li>
+</ul>
+<p>Users should review diagnostic files and attachments before submitting them, as these may contain technical or personal information.</p>
+<p>Reports submitted through public GitHub Issues may be publicly visible.</p>
+<p>Any separate private diagnostic-upload service will be described in this policy when implemented.</p>
+<h2>8. Third-Party Services and Data Sharing</h2>
+<p>FullDex does not sell personal information.</p>
+<p>When users enable optional integrations, information necessary to provide those features may be processed by third-party services, including:</p>
+<ul>
+<li>Google Drive: Cloud-save storage and retrieval.</li>
+<li>RetroAchievements: Achievement tracking and account-related functionality.</li>
+<li>External media providers: Delivery of user-selected audio.</li>
+<li>GitHub: Bug reports, project discussions and support requests.</li>
+</ul>
+<p>These services operate under their respective privacy policies and terms.</p>
+<p>FullDex does not use Google user data for targeted advertising.</p>
+<h2>9. Data Retention and Deletion</h2>
+<p>Local application data remains on your device until deleted by you or removed through applicable application or operating-system processes.</p>
+<p>Google Drive cloud-save files remain subject to the storage and deletion controls available for the relevant Google account.</p>
+<p>Revoking Google account access does not necessarily delete previously uploaded files.</p>
+<p>Bug reports and information submitted through GitHub are subject to GitHub's retention and deletion practices.</p>
+<p>Users may request assistance with privacy-related questions or deletion procedures through the project's support channels.</p>
+<h2>10. Children's Privacy</h2>
+<p>FullDex is not intended to knowingly collect personal information from children.</p>
+<p>Optional third-party services may impose their own age restrictions or parental consent requirements.</p>
+<p>If you believe personal information has been collected inappropriately, please contact the project maintainer.</p>
+<h2>11. Security</h2>
+<p>FullDex aims to follow appropriate security practices to protect information handled by the application.</p>
+<p>Google account authorisation is performed using Google's OAuth system.</p>
+<p>Users are encouraged to maintain independent backups of important game save files.</p>
+<p>No application, network transmission or online storage system can guarantee absolute security.</p>
+<h2>12. Changes to This Privacy Policy</h2>
+<p>This Privacy Policy may be updated to reflect changes to FullDex features, integrations or data-handling practices.</p>
+<p>Updates will be published in the official GitHub repository with a revised date.</p>
+<h2>13. Contact and Support</h2>
+<p>For privacy-related questions, concerns or requests, contact the FullDex project maintainer through:</p>
+<p>GitHub Issues: https://github.com/mamesj/fulldex/issues</p>
+<p>Project repository: https://github.com/mamesj/fulldex</p>
+<hr />
+<p>FullDex is an independent, community-developed project and is not affiliated with, endorsed by or sponsored by Nintendo, The Pokémon Company or Game Freak.</p>
 </main>
-<footer><a href="/">Home</a></footer>
-<script>
-fetch('https://raw.githubusercontent.com/mamesj/pokemon-fulldex/main/PRIVACY.md')
-.then(r => {
-  if (!r.ok) throw new Error('Unavailable');
-  return r.text();
-})
-.then(md => {
-  document.getElementById('policy').innerHTML =
-    marked.parse(md);
-})
-.catch(() => {
-  document.getElementById('policy').textContent =
-    'Privacy policy temporarily unavailable.';
-});
-</script>
+<footer><a href="/">Home</a> &middot; <a href="https://github.com/mamesj/fulldex/blob/main/PRIVACY.md">This policy on GitHub</a></footer>
 </body>
 </html>
-  
