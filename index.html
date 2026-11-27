@@ -614,7 +614,7 @@ function tick(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice
 /* ---------- 3DS ---------- */
 var TT=[{k:'Omega Ruby & Alpha Sapphire',clip:'/assets/n3/groudon.mp4',poster:'/assets/n3/groudon.jpg',t:'Omega Ruby: Groudon wakes in the Cave of Origin, at 60 fps in widescreen.'},
  {k:'X & Y',clip:'/assets/games/xy.mp4',poster:'/assets/games/xy.jpg',t:'X: through the grass on Route 18 into a wild Graveler, with battle buttons made for one screen.'},
- {k:'Ultra Sun & Ultra Moon',clip:'/assets/games/usum.mp4',poster:'/assets/games/usum.jpg',t:'Ultra Moon: straight through the tall grass on Poni Island into a wild Gastrodon, with the new battle buttons made for one screen.'}];
+ {k:'Ultra Sun & Ultra Moon',clip:'/assets/games/usum.mp4',poster:'/assets/games/usum.jpg',t:'Ultra Moon: straight through the tall grass on Poni Island into a wild Gastrodon, with CharizardMT's new battle buttons made for one screen.'}];
 var twin=$('twin'),tvid=el('video');tvid.muted=true;tvid.playsInline=true;tvid.setAttribute('playsinline','');twin.appendChild(tvid);
 var tauto=true,tcur=0;
 function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);tvid.poster=h.poster;tvid.src=h.clip;tvid.play().catch(function(){});$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
