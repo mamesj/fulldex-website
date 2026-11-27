@@ -643,7 +643,7 @@ document.querySelectorAll('.tile video').forEach(function(v){v.removeAttribute('
 
 /* ---------- live numbers from GitHub: downloads (counted up) and file sizes ---------- */
 try{fetch('https://api.github.com/repos/mamesj/fulldex/releases?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(rs){
-  if(!rs||!rs.length)return;var total=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){total+=a.download_count||0})});
+  if(!rs||!rs.length)return;var total=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/^pokemon-ds-wide-.*\.(zip|apk|ipa|AppImage|tar\.gz)$/.test(a.name))total+=a.download_count||0})}); /* the programs only: not the checksum and how-to files the updater reads */
   var latest=rs.filter(function(r){return !r.prerelease&&!r.draft})[0];if(latest)latest.assets.forEach(function(a){SIZE[a.name]=a.size});
   if(curDev)pickDev(curDev.id);
   if(total>999){var e=$('dlCount');e.hidden=false;e.textContent=total.toLocaleString('en-GB')+' downloads';if(RM||document.visibilityState!=='visible')return;var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(total*k).toLocaleString('en-GB')+' downloads';if(k<1&&!RM)requestAnimationFrame(step);else e.textContent=total.toLocaleString('en-GB')+' downloads'})(t0)}
