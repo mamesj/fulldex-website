@@ -198,6 +198,7 @@ footer .legal{max-width:70ch}
 .compare .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.6)}
 .compare .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.92);color:#0b1118;display:grid;place-items:center;font:900 15px/1 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .compare .tag{position:absolute;top:10px;font:800 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:rgba(11,17,24,.72);border:1px solid var(--edge)}
+.fpsbadge{position:absolute;z-index:2;top:12px;right:12px;font:800 12px/1 var(--body);letter-spacing:.1em;padding:7px 10px;border-radius:999px;background:rgba(11,17,24,.72);border:1px solid var(--edge);color:#fff}
 .compare .tag.b{left:10px}.compare .tag.a{right:10px}
 .compat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--soft);min-height:30px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--edge)}
@@ -267,6 +268,7 @@ footer .legal{max-width:70ch}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top">FullDex</a>
+    <a class="l" href="#three">3DS</a>
     <a class="l" href="#games">Games</a>
     <a class="l" href="#launcher">Launcher</a>
     <a class="l" href="#nav-watch">Nav</a>
@@ -289,7 +291,7 @@ footer .legal{max-width:70ch}
           <a class="btn primary" href="#download" id="heroDl">Download FullDex</a>
           <a class="btn" href="https://discord.gg/pnGeMYyJR">Join the Discord</a>
         </div>
-        <ul class="trust" style="margin:0"><li>Free</li><li>No ads</li><li>No account needed</li><li>Open source</li><li id="dlCount" hidden></li></ul>
+        <ul class="trust" style="margin:0"><li>60 fps on DS, GBA and 3DS</li><li>Free</li><li>No ads</li><li>No account needed</li><li>Open source</li><li id="dlCount" hidden></li></ul>
       </div>
       <div class="stage">
         <div class="chips" role="group" aria-label="Game to compare">
@@ -306,7 +308,7 @@ footer .legal{max-width:70ch}
                 <video class="before" muted loop playsinline preload="auto" aria-hidden="true"></video>
                 <video class="after" muted loop playsinline preload="auto" aria-hidden="true"></video>
                 <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
-                <span class="tag b">Original</span><span class="tag a">FullDex</span>
+                <span class="tag b">Original</span><span class="tag a">FullDex &middot; 60 fps</span>
               </div>
             </div>
           </div>
@@ -318,6 +320,20 @@ footer .legal{max-width:70ch}
         <div class="compat" id="compat" aria-live="polite"></div>
         <p class="hint">Drag the line to compare. Every picture on this page is from FullDex itself; no games are included.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="three">
+    <div class="wrap tryit">
+      <div class="copy reveal">
+        <span class="eyebrow">3DS at 60 fps &middot; in widescreen &middot; a first</span>
+        <h2 class="title">The 3DS games at 60&nbsp;fps, on one big screen.</h2>
+        <p class="lede">FullDex is the first to play Omega Ruby, Alpha Sapphire, X, Y, Ultra Sun and Ultra Moon natively in widescreen and at 60&nbsp;fps, smoothed from the games’ own 30: sharp 3D up to 4K, one screen or two, and battles that fill the whole picture. In beta on Windows, Linux and the Steam Deck, Android and Switch, with the Mac being tested now.</p>
+        <div class="seg" role="group" aria-label="3DS clips" id="ttabs"></div>
+        <p class="nowtext" id="ttext"></p>
+        <div class="cta" style="margin-top:18px"><a class="btn primary" href="#download">Get the 3DS beta</a></div>
+      </div>
+      <div class="reveal"><div class="win" id="twin"><span class="fpsbadge">60 FPS &middot; 1080p</span></div></div>
     </div>
   </section>
 
@@ -352,10 +368,11 @@ footer .legal{max-width:70ch}
     <div class="wrap tryit">
       <div class="copy reveal">
         <span class="eyebrow">The launcher</span>
-        <h2 class="title">Made to look like yours.</h2>
-        <p class="lede">A frosted-glass launcher with your games as square box art. Make your own tabs, pick the Sidebar or Tiles layout, then change every colour, picture and blur in the Theme Editor, or get one from the Theme Gallery.</p>
+        <h2 class="title">Fully customisable. Make it yours.</h2>
+        <p class="lede">Every part of the launcher is yours to change: four layouts (Sidebar, Panel, Tiles and Grid), your own colour for the accent, panels, sidebar, top bar and buttons, a background picture with its blur, dim and grain, 40 fonts, and your own tabs. Save a look as a theme, share it as a code, or get one from the Theme Gallery.</p>
         <div class="seg" role="group" aria-label="Launcher tabs" id="ltabs"></div>
-        <p class="hint">Try it: switch tabs, or press Play.</p>
+        <div class="seg" role="group" aria-label="Launcher looks" id="llooks" style="margin-top:10px"></div>
+        <p class="hint">Try it: switch tabs, try a look, or press Play.</p>
       </div>
       <div class="reveal">
         <div class="win" id="lwin"></div>
@@ -367,8 +384,8 @@ footer .legal{max-width:70ch}
     <div class="wrap tryit flip">
       <div class="copy reveal">
         <span class="eyebrow">FullDex Nav</span>
-        <h2 class="title">A quick menu on a watch.</h2>
-        <p class="lede">Press the left stick in any DS game and a watch slides in. Fly to any town you've been to, open your party, your bag or the Pokédex, without leaving the field.</p>
+        <h2 class="title">Your quick menu, one press away.</h2>
+        <p class="lede">Press the left stick in any DS game and FullDex Nav slides in: Fly, your party, the PC, Repel, what lives here, the map, the Pokédex and your bag, all without leaving the field. Watch it run through them, or tap an app.</p>
         <p class="nowtext" id="navtext"></p>
       </div>
       <div class="watchwrap reveal">
@@ -548,6 +565,15 @@ var play=el('button');play.type='button';play.textContent='▶ Play';play.classN
   if(lvid.style.opacity==='1'){lvid.pause();lvid.style.opacity=0;play.textContent='▶ Play';return}
   lvid.src='/assets/games/'+lcur.clip+'.mp4';lvid.play().catch(function(){});lvid.style.opacity=1;play.textContent='■ Back to the launcher'});
 $('ltabs').appendChild(play);ltab(LT[0]);
+var LK=[{k:'Default',img:'tab1'},{k:'Tiles',img:'look-tiles'},{k:'Grid',img:'look-grid'},{k:'Panel',img:'look-panel'},{k:'Forest',img:'look-side'},{k:'Pastel',img:'look-pink'}];
+var lkSpan=el('span');lkSpan.className='lbl';lkSpan.textContent='Looks';lkSpan.style.cssText='align-self:center;font-weight:800;font-size:13px;color:var(--soft);margin-right:4px';$('llooks').appendChild(lkSpan);
+var lkauto=true,lki=0,lktimer=null;
+function llook(k,auto){if(!auto){lkauto=false;clearInterval(lktimer)}lki=LK.indexOf(k);limg.src='/assets/launcher/'+k.img+'.jpg';lvid.pause();lvid.style.opacity=0;play.textContent='▶ Play';
+  document.querySelectorAll('#llooks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k.k?'true':'false')})}
+LK.forEach(function(k){var b=el('button');b.type='button';b.dataset.k=k.k;b.textContent=k.k;b.addEventListener('click',function(){llook(k)});$('llooks').appendChild(b)});
+LK.forEach(function(k){var im=new Image();im.src='/assets/launcher/'+k.img+'.jpg'});
+$('ltabs').addEventListener('click',function(){lkauto=false;clearInterval(lktimer);document.querySelectorAll('#llooks button').forEach(function(b){b.setAttribute('aria-pressed','false')})});
+if(!RM)lktimer=setInterval(function(){if(lkauto&&lvid.style.opacity!=='1')llook(LK[(lki+1)%LK.length],true)},3200);
 
 /* ---------- the watch ---------- */
 var IC={fly:'<path d="M3 13l18-8-7 16-2-7z"/>',party:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><circle cx="12" cy="12" r="2.5"/>',pc:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/>',repel:'<path d="M9 3h6M10 3v4l-4 9a3 3 0 0 0 3 4h6a3 3 0 0 0 3-4l-4-9V3"/>',enc:'<path d="M4 20c4-8 12-8 16 0"/><path d="M8 13l-2-5M12 11V5M16 13l2-5"/>',reset:'<path d="M4 12a8 8 0 1 0 3-6"/><path d="M4 4v5h5"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',dex:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'};
@@ -562,13 +588,29 @@ var APPS=[
  {k:'dex',n:'Pokédex',c:'#e8e8ec',clip:'/assets/nav/dex.mp4',t:'Pokédex: search it, without opening the menu.'},
  {k:'bag',n:'Bag',c:'#a8742e',clip:'/assets/nav/bag.mp4',t:'Bag: every pocket, sorted.'}];
 var nwin=$('nwin'),nimg=el('img'),nvid=el('video');nimg.alt='FullDex Nav in HeartGold';nimg.src='/assets/nav/field.jpg';nvid.muted=true;nvid.loop=true;nvid.playsInline=true;nvid.setAttribute('playsinline','');nvid.style.opacity=0;nwin.appendChild(nimg);nwin.appendChild(nvid);
-function napp(a){document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===a.k?'true':'false')});$('navtext').textContent=a.t;
+var nauto=true,ncur=-1;
+function napp(a,auto){if(!auto)nauto=false;nvid.loop=!nauto;ncur=APPS.indexOf(a);document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===a.k?'true':'false')});$('navtext').textContent=a.t;
   if(a.clip){nvid.src=a.clip;nvid.play().catch(function(){});nvid.style.opacity=1}else{nvid.pause();nvid.style.opacity=0}}
+function nnext(){if(!nauto)return;var i=ncur;do{i=(i+1)%APPS.length}while(!APPS[i].clip);napp(APPS[i],true)}
+nvid.addEventListener('ended',nnext);
 APPS.forEach(function(a){var b=el('button');b.type='button';b.dataset.k=a.k;b.innerHTML='<span class="ic" style="background:'+a.c+'"><svg viewBox="0 0 24 24">'+IC[a.k]+'</svg></span>';b.appendChild(document.createTextNode(a.n));
   if(a.k==='dex'){b.querySelector('svg').style.stroke='#c22'}
   b.addEventListener('click',function(){napp(a)});$('apps').appendChild(b)});
 $('navtext').textContent='Tap an app on the watch.';
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&nauto&&ncur<0)nnext()})},{threshold:.4}).observe(nwin)}else nnext();
 function tick(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}tick();setInterval(tick,30000);
+
+/* ---------- 3DS ---------- */
+var TT=[{k:'Groudon',clip:'/assets/n3/groudon.mp4',t:'Omega Ruby: Groudon wakes in the Cave of Origin, in widescreen at 1080p.'},
+ {k:'Horde battle',clip:'/assets/n3/horde.mp4',t:'X: a horde of five wild Durant against Rayquaza, every one of them on screen.'},
+ {k:'Elite Four',clip:'/assets/n3/drake.mp4',t:'Omega Ruby: Drake of the Elite Four, from his challenge to sending out Groudon.'},
+ {k:'Double battle',clip:'/assets/n3/double.mp4',t:'X: a double battle, the field and both sides in one wide picture.'}];
+var twin=$('twin'),tvid=el('video');tvid.muted=true;tvid.playsInline=true;tvid.setAttribute('playsinline','');twin.appendChild(tvid);
+var tauto=true,tcur=0;
+function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);tvid.poster=h.clip.replace('.mp4','.jpg');tvid.src=h.clip;tvid.play().catch(function(){});$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
+tvid.addEventListener('ended',function(){if(tauto)ttab(TT[(tcur+1)%TT.length],true)});
+TT.forEach(function(h){var b=el('button');b.type='button';b.dataset.k=h.k;b.textContent=h.k;b.addEventListener('click',function(){ttab(h)});$('ttabs').appendChild(b)});
+ttab(TT[0],true);
 
 /* ---------- the Hub ---------- */
 var HT=[{k:'Cloud Saves',clip:'/assets/hub/cloud.mp4',t:'Keep your saves the same on every device: your own Google Drive or a WebDAV server.'},
@@ -609,9 +651,9 @@ try{fetch('https://api.github.com/repos/mamesj/fulldex/releases?per_page=100').t
     {id:'em',f:'gba',n:'Emerald',t:'GBA',m:'English, French, German, Spanish, Italian, Japanese',b:'Hoenn drawn wide, with Free Flight to soar over it yourself, following Pokémon, and day and night.'},
     {id:'rs',f:'gba',n:'Ruby and Sapphire',t:'GBA',m:'Six languages',b:'Hoenn as it first was, battle backgrounds carried across the whole width.'},
     {id:'frlg',f:'gba',n:'FireRed and LeafGreen',t:'GBA',m:'English and four more',b:'Kanto with the people and Pokémon around you kept in view right out to the edges.'},
-    {id:'oras',f:'3ds',n:'Omega Ruby and Alpha Sapphire',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Played natively from your own dump, with sharp 3D up to 4K, one screen or two, fast forward and the FullDex menus.'},
-    {id:'xy',f:'3ds',n:'X and Y',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Kalos from Vaniville Town to Lumiose City, prepared from your own dump in about five minutes on a PC.'},
-    {id:'usum',f:'3ds',n:'Ultra Sun and Ultra Moon',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Alola, filling a phone’s wide screen with more of the world at the sides.'},
+    {id:'oras',f:'3ds',n:'Omega Ruby and Alpha Sapphire',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Played natively from your own dump at 60 fps, with sharp 3D up to 4K, one screen or two, fast forward and the FullDex menus.'},
+    {id:'xy',f:'3ds',n:'X and Y',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Kalos at 60 fps, from Vaniville Town to Lumiose City, prepared from your own dump in about five minutes on a PC.'},
+    {id:'usum',f:'3ds',n:'Ultra Sun and Ultra Moon',t:'3DS BETA',beta:1,m:'Windows, Linux, Android, Switch',b:'Alola at 60 fps, filling a phone’s wide screen with more of the world at the sides.'},
     {id:'hacks',f:'hacks',n:'ROM hacks',t:'HACKS',m:'Radical Red, Unbound, Emerald Legacy, Monomyth and more',b:'Hacks of the supported games show up under their own names, with their own saves, and widescreen where it has been made for them.'}
   ];
   var list=document.getElementById('glist'),media=document.getElementById('gmedia');
