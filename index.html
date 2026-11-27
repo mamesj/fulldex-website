@@ -54,6 +54,10 @@ h2.title{font-size:clamp(34px,5vw,60px);font-weight:900;font-stretch:112%;line-h
 .nav a.l:hover{color:#fff}
 .nav .btn{padding:10px 16px;font-size:14px;border-radius:12px}
 @media (max-width:860px){.nav a.l{display:none}}
+.support{margin-top:18px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:26px 28px;border-radius:20px}
+.support>div:first-child{flex:1 1 380px;min-width:0}.support h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:22px}.support p{margin:0;color:var(--soft);max-width:62ch}
+.sbtns{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:520px){.nav .btn[href="#support"]{padding:10px 12px;font-size:0}.nav .btn[href="#support"] svg{width:18px;height:18px}}
 
 /* hero */
 .hero{position:relative;min-height:min(92vh,980px);display:flex;align-items:flex-end;padding:0;overflow:hidden}
@@ -276,6 +280,7 @@ footer .legal{max-width:70ch}
     <a class="l" href="#features">Features</a>
     <a class="l" href="https://discord.gg/pnGeMYyJR">Discord</a>
     <a class="l" href="https://github.com/mamesj/fulldex">GitHub</a>
+    <a class="btn" href="#support" style="margin-right:8px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Donate</a>
     <a class="btn primary" href="#download">Download</a>
   </div>
 </header>
@@ -457,6 +462,11 @@ footer .legal{max-width:70ch}
         <div class="dcard glass" id="dcard" aria-live="polite"></div>
       </div>
       <div class="note glass"><b>Bring your own games.</b> FullDex doesn't include any. Put your own dumps in its ROMs folder and it does the rest. The 3DS games are a beta: on Windows, Linux, Android and Switch for now, with Mac in testing and iPhone and iPad coming. <a href="https://github.com/mamesj/fulldex/releases/latest">All files and what's new</a>.</div>
+
+      <div class="support glass" id="support">
+        <div><h3><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 22.4 12 21 12 21z"/></svg> Enjoying FullDex?</h3><p>FullDex is free and always will be, with no ads and no account. If it has given you something, a donation keeps it going and helps cover the hours behind each update. Never expected, always appreciated.</p></div>
+        <div class="sbtns"><a class="btn primary" href="https://buymeacoffee.com/mamesj">Buy me a coffee</a><a class="btn" href="https://paypal.me/mamesj">Donate with PayPal</a></div>
+      </div>
     </div>
   </section>
 
@@ -467,7 +477,7 @@ footer .legal{max-width:70ch}
       <div class="comm">
         <a class="glass" href="https://discord.gg/pnGeMYyJR"><h3>Discord</h3><p>Help, trade partners, themes and what's coming next.</p></a>
         <a class="glass" href="https://github.com/mamesj/fulldex/issues/new?template=bug_report.yml"><h3>Report a bug</h3><p>On GitHub, with your game.log, so it can be fixed for everyone.</p></a>
-        <a class="glass" href="https://buymeacoffee.com/mamesj"><h3>Support FullDex</h3><p>Free, always. Tips are welcome but never expected.</p></a>
+        <a class="glass" href="#support"><h3>Support FullDex</h3><p>Free, always. Tips are welcome but never expected.</p></a>
       </div>
     </div>
   </section>
@@ -482,7 +492,8 @@ footer .legal{max-width:70ch}
       <a href="https://github.com/mamesj/fulldex">GitHub</a>
       <a href="https://discord.gg/pnGeMYyJR">Discord</a>
       <a href="/privacy/">Privacy Policy</a>
-      <a href="https://github.com/mamesj/fulldex/issues">Support</a>
+      <a href="https://github.com/mamesj/fulldex/issues">Help</a>
+      <a href="https://buymeacoffee.com/mamesj">Donate</a>
     </nav>
   </div>
 </footer>
