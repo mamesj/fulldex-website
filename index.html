@@ -380,7 +380,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
         <p class="lede">Every part of the launcher is yours to change: four layouts (Sidebar, Panel, Tiles and Grid), your own colour for the accent, panels, sidebar, top bar and buttons, a background picture with its blur, dim and grain, 40 fonts, and your own tabs. Save a look as a theme and share it as a code, or wear one another player made from the Theme Gallery.</p>
         <div class="seg" role="group" aria-label="Themes from the Theme Gallery" id="ltabs"></div>
         <p class="nowtext" id="ltext"></p>
-        <p class="hint">Every one of these was made and shared by a player. Enter its code in Launcher &gt; Theme Gallery to wear it.</p>
+        <p class="hint">The themes were made and shared by players: enter a code in Launcher &gt; Theme Gallery to wear one. Then pick any of the four layouts.</p>
       </div>
       <div class="reveal">
         <div class="win" id="lwin"></div>
@@ -568,8 +568,8 @@ loadPair('hg');
 
 /* ---------- the launcher you can click ---------- */
 var GT=[{k:'Theme Gallery',img:'/assets/gallery/gallery.jpg',t:'The Theme Gallery: themes shared by players, a click to try one on.'},
- {k:'Rayquaza',code:'DMUK-BCYQ'},{k:'Legend Arceus',code:'NAWP-5XV8'},{k:'Gengar',code:'Q779-5ASE'},{k:'Wey-Yu',code:'TGD7-P7G9'},
- {k:'Trans rights are human rights',code:'E4PW-BFP7'},{k:'Classic',code:'SMT8-H2XE'},{k:'Vagabond OLED',code:'8AJR-F47J'},{k:'Mamesj RedYellow',code:'A8AF-FPQE'}];
+ {k:'Rayquaza',code:'DMUK-BCYQ'},{k:'Legend Arceus',code:'NAWP-5XV8'},{k:'Gengar',code:'Q779-5ASE'},{k:'Wey-Yu',code:'TGD7-P7G9'},{k:'Classic',code:'SMT8-H2XE'},{k:'Vagabond OLED',code:'8AJR-F47J'},{k:'Mamesj RedYellow',code:'A8AF-FPQE'},
+ {k:'Tiles layout',img:'/assets/launcher/layout-tiles.jpg',t:'The Tiles layout: the chosen game’s box art large in the middle, the menu as big tiles underneath. Made for a TV.'},{k:'Grid layout',img:'/assets/launcher/layout-grid.jpg',t:'The Grid layout: every game at once, the menu down the left.'},{k:'Panel layout',img:'/assets/launcher/layout-panel.jpg',t:'The Panel layout: your games as a list, the chosen one large beside it.'},{k:'Sidebar layout',img:'/assets/launcher/tab1.jpg',t:'The Sidebar layout, as FullDex starts: the chosen game on top, your games below.'}];
 GT.forEach(function(t){if(t.code){t.img='/assets/gallery/'+t.code+'.jpg';t.t=t.k+', from the Theme Gallery. Code: '+t.code}});
 var lwin=$('lwin'),limg=el('img');limg.alt='A FullDex launcher theme from the Theme Gallery';lwin.appendChild(limg);
 var gauto=true,gi=0,gtimer=null;
