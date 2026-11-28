@@ -103,6 +103,7 @@ h2.title{font-size:clamp(34px,5vw,60px);font-weight:900;font-stretch:112%;line-h
 .glist .t.beta{color:var(--beta)}
 .gview{display:flex;flex-direction:column;gap:14px;min-width:0}
 .gview .media{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#16212c}
+.swapcover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 .gview .media img,.gview .media video{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transition:opacity .3s}
 .gview h3{font-size:30px;font-weight:800;font-stretch:115%}
 .gview .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -551,9 +552,18 @@ else if(/Steam|SteamDeck/i.test(ua))os='deck';else if(/Mac/i.test(ua))os='mac';e
 var you=document.querySelector('#dlist button[data-dev="'+os+'"] small');if(you)you.hidden=false;
 pickDev(os);
 
+/* ---------- switching a video: the new clip's own first frame until it plays, never the old clip's last frame ---------- */
+(window.requestIdleCallback||setTimeout)(function(){document.querySelectorAll('#ttabs button,#htabs button,#nstyles button,#apps button').length;['/assets/n3/groudon','/assets/games/xy','/assets/games/usum','/assets/hub/cloud','/assets/hub/move','/assets/hub/trade','/assets/hub/dex','/assets/nav/style-modern','/assets/nav/style-classic','/assets/nav/style-simple','/assets/nav/style-wheel','/assets/nav/fly','/assets/nav/party','/assets/nav/pc','/assets/nav/repel','/assets/nav/enc','/assets/nav/map','/assets/nav/dex','/assets/nav/bag'].forEach(function(u){var i=new Image();i.src=u+'.first.jpg'})},{timeout:3000});
+function swapVid(v,src){if(v.dataset.src===src&&!v.paused)return;v.dataset.src=src;
+  var c=v._cover;if(!c){c=v._cover=new Image();c.alt='';c.className='swapcover';v.parentNode.insertBefore(c,v.nextSibling)}
+  var first=src.replace(/\.mp4$/,'.first.jpg');c.src=first;c.style.display='block';v.poster=first;v.style.visibility='hidden';
+  v._swaps=(v._swaps||0)+1;var n=v._swaps;var hide=function(){if(v._swaps===n){c.style.display='none';v.style.visibility='visible'}};
+  var wait=function(){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){hide()});else v.addEventListener('playing',function(){setTimeout(hide,50)},{once:true})};
+  v.src=src;v.load();wait();if(!RM)v.play().catch(function(){})}
+
 /* ---------- before / after ---------- */
 var PAIRS={hg:"hg",b2:"b2",or:"or"},cmp=$('compare'),vb=cmp.querySelector('.before'),va=cmp.querySelector('.after');
-function loadPair(k){vb.src='/assets/cmp/'+k+'-orig.mp4';va.src='/assets/cmp/'+k+'-wide.mp4';vb.load();va.load();if(!RM){vb.play().catch(function(){});va.play().catch(function(){})}
+function loadPair(k){vb.poster='/assets/cmp/'+k+'-orig.first.jpg';va.poster='/assets/cmp/'+k+'-wide.first.jpg';vb.src='/assets/cmp/'+k+'-orig.mp4';va.src='/assets/cmp/'+k+'-wide.mp4';vb.load();va.load();if(!RM){vb.play().catch(function(){});va.play().catch(function(){})}
   document.querySelectorAll('[data-pair]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pair===k?'true':'false')})}
 document.querySelectorAll('[data-pair]').forEach(function(b){b.addEventListener('click',function(){loadPair(b.dataset.pair)})});
 setInterval(function(){if(!va.paused&&Math.abs(va.currentTime-vb.currentTime)>.06)vb.currentTime=va.currentTime},400);
@@ -595,7 +605,7 @@ var APPS=[
 var nwin=$('nwin'),nimg=el('img'),nvid=el('video');nimg.alt='FullDex Nav in HeartGold';nimg.src='/assets/nav/field.jpg';nvid.muted=true;nvid.loop=true;nvid.playsInline=true;nvid.setAttribute('playsinline','');nvid.style.opacity=0;nwin.appendChild(nimg);nwin.appendChild(nvid);
 var nauto=true,ncur=-1;
 function napp(a,auto){if(!auto)nauto=false;document.querySelectorAll('#nstyles button').forEach(function(b){b.setAttribute('aria-pressed','false')});nvid.loop=!nauto;ncur=APPS.indexOf(a);document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===a.k?'true':'false')});$('navtext').textContent=a.t;
-  if(a.clip){nvid.src=a.clip;nvid.play().catch(function(){});nvid.style.opacity=1}else{nvid.pause();nvid.style.opacity=0}}
+  if(a.clip){swapVid(nvid,a.clip);nvid.style.opacity=1}else{nvid.pause();nvid.style.opacity=0}}
 function nnext(){if(!nauto)return;var i=ncur;do{i=(i+1)%APPS.length}while(!APPS[i].clip);napp(APPS[i],true)}
 nvid.addEventListener('ended',nnext);
 APPS.forEach(function(a){var b=el('button');b.type='button';b.dataset.k=a.k;b.innerHTML='<span class="ic" style="background:'+a.c+'"><svg viewBox="0 0 24 24">'+IC[a.k]+'</svg></span>';b.appendChild(document.createTextNode(a.n));
@@ -603,7 +613,7 @@ APPS.forEach(function(a){var b=el('button');b.type='button';b.dataset.k=a.k;b.in
   b.addEventListener('click',function(){napp(a)});$('apps').appendChild(b)});
 $('navtext').textContent='Tap an app on the watch.';
 var NS=[{k:'Modern',f:'modern',t:'Modern: the watch, glass and round icons.'},{k:'Classic',f:'classic',t:'Classic: the watch in a red case with bold labels.'},{k:'Simple',f:'simple',t:'Simple: just the apps on a dark panel.'},{k:'Wheel',f:'wheel',t:'Wheel: the apps in a ring around your player, picked with the stick.'}];
-function nstyle(n){nauto=false;document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed','false')});nvid.loop=true;nvid.poster='/assets/nav/style-'+n.f+'.jpg';nvid.src='/assets/nav/style-'+n.f+'.mp4';nvid.play().catch(function(){});nvid.style.opacity=1;$('navtext').textContent=n.t;
+function nstyle(n){nauto=false;document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed','false')});nvid.loop=true;swapVid(nvid,'/assets/nav/style-'+n.f+'.mp4');nvid.style.opacity=1;$('navtext').textContent=n.t;
   document.querySelectorAll('#nstyles button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===n.k?'true':'false')})}
 NS.forEach(function(n){var b=el('button');b.type='button';b.dataset.k=n.k;b.textContent=n.k;b.addEventListener('click',function(){nstyle(n)});$('nstyles').appendChild(b)});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&nauto&&ncur<0)nnext()})},{threshold:.4}).observe(nwin)}else nnext();
@@ -615,7 +625,7 @@ var TT=[{k:'Omega Ruby & Alpha Sapphire',clip:'/assets/n3/groudon.mp4',poster:'/
  {k:'Ultra Sun & Ultra Moon',clip:'/assets/games/usum.mp4',poster:'/assets/games/usum.jpg',t:'Ultra Moon: straight through the tall grass on Poni Island into a wild Gastrodon, with CharizardMT’s new battle buttons made for one screen.'}];
 var twin=$('twin'),tvid=el('video');tvid.muted=true;tvid.playsInline=true;tvid.setAttribute('playsinline','');twin.appendChild(tvid);
 var tauto=true,tcur=0;
-function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);tvid.poster=h.poster;tvid.src=h.clip;tvid.play().catch(function(){});$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
+function ttab(h,auto){if(!auto)tauto=false;tvid.loop=!tauto;tcur=TT.indexOf(h);swapVid(tvid,h.clip);$('ttext').textContent=h.t;document.querySelectorAll('#ttabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
 tvid.addEventListener('ended',function(){if(tauto)ttab(TT[(tcur+1)%TT.length],true)});
 TT.forEach(function(h){var b=el('button');b.type='button';b.dataset.k=h.k;b.textContent=h.k;b.addEventListener('click',function(){ttab(h)});$('ttabs').appendChild(b)});
 ttab(TT[0],true);
@@ -626,7 +636,7 @@ var HT=[{k:'Cloud Saves',clip:'/assets/hub/cloud.mp4',t:'Keep your saves the sam
  {k:'Trade',clip:'/assets/hub/trade.mp4',t:'Trade with a friend online or on the same Wi-Fi. Trade evolutions included.'},
  {k:'Pokédex',clip:'/assets/hub/dex.mp4',t:'Everything you’ve caught, across every save, in one Pokédex.'}];
 var hwin=$('hwin'),hvid=el('video');hvid.muted=true;hvid.loop=true;hvid.playsInline=true;hvid.setAttribute('playsinline','');hwin.appendChild(hvid);
-function htab(h){hvid.src=h.clip;hvid.play().catch(function(){});$('htext').textContent=h.t;document.querySelectorAll('#htabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
+function htab(h){swapVid(hvid,h.clip);$('htext').textContent=h.t;document.querySelectorAll('#htabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===h.k?'true':'false')})}
 HT.forEach(function(h){var b=el('button');b.type='button';b.dataset.k=h.k;b.textContent=h.k;b.addEventListener('click',function(){htab(h)});$('htabs').appendChild(b)});
 htab(HT[3]);
 
@@ -674,9 +684,9 @@ window.FD_OK=1;
     document.getElementById('gmeta').textContent=g.m;
     document.getElementById('gblurb').textContent=g.b;
     media.innerHTML='';
-    var img=new Image();img.src='/assets/games/'+g.id+'.jpg';img.alt=g.n+' in FullDex';img.width=1920;img.height=1080;media.appendChild(img);
+    var img=new Image();img.src='/assets/games/'+g.id+'.first.jpg';img.alt=g.n+' in FullDex';img.width=1920;img.height=1080;media.appendChild(img);
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.src='/assets/games/'+g.id+'.mp4';v.setAttribute('aria-hidden','true');
-    v.addEventListener('canplay',function(){img.style.opacity=0});
+    v.poster='/assets/games/'+g.id+'.first.jpg';v.style.opacity=0;var on=function(){v.style.opacity=1};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(on);else v.addEventListener('playing',on,{once:true});
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){media.appendChild(v);v.play().catch(function(){})}
     Array.prototype.forEach.call(list.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===g.id?'true':'false')});
   }
