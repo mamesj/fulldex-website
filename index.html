@@ -377,10 +377,10 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
       <div class="copy reveal">
         <span class="eyebrow">The launcher</span>
         <h2 class="title">Fully customisable. Make it yours.</h2>
-        <p class="lede">Every part of the launcher is yours to change: four layouts (Sidebar, Panel, Tiles and Grid), your own colour for the accent, panels, sidebar, top bar and buttons, a background picture with its blur, dim and grain, 40 fonts, and your own tabs. Save a look as a theme, share it as a code, or get one from the Theme Gallery.</p>
-        <div class="seg" role="group" aria-label="Launcher tabs" id="ltabs"></div>
-        <div class="seg" role="group" aria-label="Launcher looks" id="llooks" style="margin-top:10px"></div>
-        <p class="hint">Try it: switch tabs, try a look, or press Play.</p>
+        <p class="lede">Every part of the launcher is yours to change: four layouts (Sidebar, Panel, Tiles and Grid), your own colour for the accent, panels, sidebar, top bar and buttons, a background picture with its blur, dim and grain, 40 fonts, and your own tabs. Save a look as a theme and share it as a code, or wear one another player made from the Theme Gallery.</p>
+        <div class="seg" role="group" aria-label="Themes from the Theme Gallery" id="ltabs"></div>
+        <p class="nowtext" id="ltext"></p>
+        <p class="hint">Every one of these was made and shared by a player. Enter its code in Launcher &gt; Theme Gallery to wear it.</p>
       </div>
       <div class="reveal">
         <div class="win" id="lwin"></div>
@@ -567,27 +567,17 @@ var demo=RM?null:setInterval(function(){var t=Date.now()/1000;setX(50+32*Math.si
 loadPair('hg');
 
 /* ---------- the launcher you can click ---------- */
-var LT=[
- {k:'All',img:'tab1',clip:'b2w2',say:'Black 2 and White 2'},{k:'DS',img:'tab2',clip:'hgss',say:'HeartGold and SoulSilver'},{k:'GBA',img:'tab3',clip:'em',say:'Emerald'},
- {k:'3DS Beta',img:'tab4',clip:'oras',say:'Omega Ruby'},{k:'Romhacks',img:'tab5',clip:'hacks',say:'ROM hacks'}];
-var lwin=$('lwin'),limg=el('img'),lvid=el('video');limg.alt='The FullDex launcher';lvid.muted=true;lvid.loop=true;lvid.playsInline=true;lvid.setAttribute('playsinline','');lvid.style.opacity=0;
-lwin.appendChild(limg);lwin.appendChild(lvid);var lcur=LT[0];
-function ltab(t){lcur=t;limg.src='/assets/launcher/'+t.img+'.jpg';lvid.pause();lvid.style.opacity=0;
+var GT=[{k:'Theme Gallery',img:'/assets/gallery/gallery.jpg',t:'The Theme Gallery: themes shared by players, a click to try one on.'},
+ {k:'Rayquaza',code:'DMUK-BCYQ'},{k:'Legend Arceus',code:'NAWP-5XV8'},{k:'Gengar',code:'Q779-5ASE'},{k:'Wey-Yu',code:'TGD7-P7G9'},
+ {k:'Trans rights are human rights',code:'E4PW-BFP7'},{k:'Classic',code:'SMT8-H2XE'},{k:'Vagabond OLED',code:'8AJR-F47J'},{k:'Mamesj RedYellow',code:'A8AF-FPQE'}];
+GT.forEach(function(t){if(t.code){t.img='/assets/gallery/'+t.code+'.jpg';t.t=t.k+', from the Theme Gallery. Code: '+t.code}});
+var lwin=$('lwin'),limg=el('img');limg.alt='A FullDex launcher theme from the Theme Gallery';lwin.appendChild(limg);
+var gauto=true,gi=0,gtimer=null;
+function gtab(t,auto){if(!auto){gauto=false;clearInterval(gtimer)}gi=GT.indexOf(t);limg.src=t.img;limg.alt=t.k;$('ltext').textContent=t.t;
   document.querySelectorAll('#ltabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===t.k?'true':'false')})}
-LT.forEach(function(t){var b=el('button');b.type='button';b.dataset.k=t.k;b.textContent=t.k;b.addEventListener('click',function(){ltab(t)});$('ltabs').appendChild(b)});
-var play=el('button');play.type='button';play.textContent='▶ Play';play.className='pulse';play.addEventListener('click',function(){
-  if(lvid.style.opacity==='1'){lvid.pause();lvid.style.opacity=0;play.textContent='▶ Play';return}
-  lvid.src='/assets/games/'+lcur.clip+'.mp4';lvid.play().catch(function(){});lvid.style.opacity=1;play.textContent='■ Back to the launcher'});
-$('ltabs').appendChild(play);ltab(LT[0]);
-var LK=[{k:'Default',img:'tab1'},{k:'Tiles',img:'look-tiles'},{k:'Grid',img:'look-grid'},{k:'Panel',img:'look-panel'},{k:'Forest',img:'look-side'},{k:'Pastel',img:'look-pink'}];
-var lkSpan=el('span');lkSpan.className='lbl';lkSpan.textContent='Looks';lkSpan.style.cssText='align-self:center;font-weight:800;font-size:13px;color:var(--soft);margin-right:4px';$('llooks').appendChild(lkSpan);
-var lkauto=true,lki=0,lktimer=null;
-function llook(k,auto){if(!auto){lkauto=false;clearInterval(lktimer)}lki=LK.indexOf(k);limg.src='/assets/launcher/'+k.img+'.jpg';lvid.pause();lvid.style.opacity=0;play.textContent='▶ Play';
-  document.querySelectorAll('#llooks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k.k?'true':'false')})}
-LK.forEach(function(k){var b=el('button');b.type='button';b.dataset.k=k.k;b.textContent=k.k;b.addEventListener('click',function(){llook(k)});$('llooks').appendChild(b)});
-LK.forEach(function(k){var im=new Image();im.src='/assets/launcher/'+k.img+'.jpg'});
-$('ltabs').addEventListener('click',function(){lkauto=false;clearInterval(lktimer);document.querySelectorAll('#llooks button').forEach(function(b){b.setAttribute('aria-pressed','false')})});
-if(!RM)lktimer=setInterval(function(){if(lkauto&&lvid.style.opacity!=='1')llook(LK[(lki+1)%LK.length],true)},3200);
+GT.forEach(function(t){var b=el('button');b.type='button';b.dataset.k=t.k;b.textContent=t.k;b.addEventListener('click',function(){gtab(t)});$('ltabs').appendChild(b);var im=new Image();im.src=t.img});
+gtab(GT[0],true);
+if(!RM)gtimer=setInterval(function(){if(gauto)gtab(GT[(gi+1)%GT.length],true)},3200);
 
 /* ---------- the watch ---------- */
 var IC={fly:'<path d="M3 13l18-8-7 16-2-7z"/>',party:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><circle cx="12" cy="12" r="2.5"/>',pc:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/>',repel:'<path d="M9 3h6M10 3v4l-4 9a3 3 0 0 0 3 4h6a3 3 0 0 0 3-4l-4-9V3"/>',enc:'<path d="M4 20c4-8 12-8 16 0"/><path d="M8 13l-2-5M12 11V5M16 13l2-5"/>',reset:'<path d="M4 12a8 8 0 1 0 3-6"/><path d="M4 4v5h5"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',dex:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'};
