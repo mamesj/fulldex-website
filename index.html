@@ -393,7 +393,8 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
       <div class="copy reveal">
         <span class="eyebrow">FullDex Nav</span>
         <h2 class="title">Your quick menu, one press away.</h2>
-        <p class="lede">Press the left stick in any DS game and FullDex Nav slides in: Fly, your party, the PC, Repel, what lives here, the map, the Pokédex and your bag, all without leaving the field. Watch it run through them, or tap an app.</p>
+        <p class="lede">Press the left stick in any DS game and FullDex Nav comes up: Fly, your party, the PC, Repel, what lives here, the map, the Pokédex and your bag, all without leaving the field. Pick the style you like in Settings: the Modern watch, Classic, Simple, or the Wheel around your player.</p>
+        <div class="seg" role="group" aria-label="Nav styles" id="nstyles"><span class="lbl" style="align-self:center;font-weight:800;font-size:13px;color:var(--soft);margin-right:4px">Style</span></div>
         <p class="nowtext" id="navtext"></p>
       </div>
       <div class="watchwrap reveal">
@@ -593,7 +594,7 @@ var APPS=[
  {k:'bag',n:'Bag',c:'#a8742e',clip:'/assets/nav/bag.mp4',t:'Bag: every pocket, sorted.'}];
 var nwin=$('nwin'),nimg=el('img'),nvid=el('video');nimg.alt='FullDex Nav in HeartGold';nimg.src='/assets/nav/field.jpg';nvid.muted=true;nvid.loop=true;nvid.playsInline=true;nvid.setAttribute('playsinline','');nvid.style.opacity=0;nwin.appendChild(nimg);nwin.appendChild(nvid);
 var nauto=true,ncur=-1;
-function napp(a,auto){if(!auto)nauto=false;nvid.loop=!nauto;ncur=APPS.indexOf(a);document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===a.k?'true':'false')});$('navtext').textContent=a.t;
+function napp(a,auto){if(!auto)nauto=false;document.querySelectorAll('#nstyles button').forEach(function(b){b.setAttribute('aria-pressed','false')});nvid.loop=!nauto;ncur=APPS.indexOf(a);document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===a.k?'true':'false')});$('navtext').textContent=a.t;
   if(a.clip){nvid.src=a.clip;nvid.play().catch(function(){});nvid.style.opacity=1}else{nvid.pause();nvid.style.opacity=0}}
 function nnext(){if(!nauto)return;var i=ncur;do{i=(i+1)%APPS.length}while(!APPS[i].clip);napp(APPS[i],true)}
 nvid.addEventListener('ended',nnext);
@@ -601,6 +602,10 @@ APPS.forEach(function(a){var b=el('button');b.type='button';b.dataset.k=a.k;b.in
   if(a.k==='dex'){b.querySelector('svg').style.stroke='#c22'}
   b.addEventListener('click',function(){napp(a)});$('apps').appendChild(b)});
 $('navtext').textContent='Tap an app on the watch.';
+var NS=[{k:'Modern',f:'modern',t:'Modern: the watch, glass and round icons.'},{k:'Classic',f:'classic',t:'Classic: the watch in a red case with bold labels.'},{k:'Simple',f:'simple',t:'Simple: just the apps on a dark panel.'},{k:'Wheel',f:'wheel',t:'Wheel: the apps in a ring around your player, picked with the stick.'}];
+function nstyle(n){nauto=false;document.querySelectorAll('#apps button').forEach(function(b){b.setAttribute('aria-pressed','false')});nvid.loop=true;nvid.poster='/assets/nav/style-'+n.f+'.jpg';nvid.src='/assets/nav/style-'+n.f+'.mp4';nvid.play().catch(function(){});nvid.style.opacity=1;$('navtext').textContent=n.t;
+  document.querySelectorAll('#nstyles button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===n.k?'true':'false')})}
+NS.forEach(function(n){var b=el('button');b.type='button';b.dataset.k=n.k;b.textContent=n.k;b.addEventListener('click',function(){nstyle(n)});$('nstyles').appendChild(b)});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&nauto&&ncur<0)nnext()})},{threshold:.4}).observe(nwin)}else nnext();
 function tick(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}tick();setInterval(tick,30000);
 
