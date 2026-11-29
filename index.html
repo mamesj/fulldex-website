@@ -144,6 +144,7 @@ h2.title{font-size:clamp(34px,5vw,60px);font-weight:900;font-stretch:112%;line-h
 .plat p{color:var(--soft);font-size:14px}
 .plat .f{margin-top:auto;padding-top:8px;font:600 12px/1.4 ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-all}
 .note{margin-top:20px;padding:20px 22px;color:var(--soft);font-size:15px}
+.dsteps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:8px}.dsteps li{counter-increment:s;position:relative;padding-left:36px;color:var(--soft);font-size:15px}.dsteps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:rgba(127,195,255,.16);border:1px solid rgba(127,195,255,.45);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center}.dsteps b{color:var(--ink)}.dsteps code{font-size:.9em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}.dguide{margin-top:12px;font-size:15px}.dguide a{color:var(--accent);font-weight:700}
 .note b{color:#fff}
 
 /* community */
@@ -282,6 +283,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
     <a class="l" href="#nav-watch">Nav</a>
     <a class="l" href="#hub">Hub</a>
     <a class="l" href="#features">Features</a>
+    <a class="l" href="/guide/">Guide</a>
     <a class="l" href="https://discord.gg/pnGeMYyJR">Discord</a>
     <a class="l" href="https://github.com/mamesj/fulldex">GitHub</a>
     <a class="btn" href="#support" style="margin-right:8px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Donate</a>
@@ -466,7 +468,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
         <div class="dlist" id="dlist" role="group" aria-label="Your device"></div>
         <div class="dcard glass" id="dcard" aria-live="polite"></div>
       </div>
-      <div class="note glass"><b>Bring your own games.</b> FullDex doesn't include any. Put your own dumps in its ROMs folder and it does the rest. The 3DS games are a beta: on Windows, Linux, Android and Switch for now, with Mac in testing and iPhone and iPad coming. <a href="https://github.com/mamesj/fulldex/releases/latest">All files and what's new</a>.</div>
+      <div class="note glass"><b>Bring your own games.</b> FullDex doesn't include any. Put your own dumps in its ROMs folder and it does the rest (<a href="/guide/">setup guide</a>). The 3DS games are a beta: on Windows, Linux, Android and Switch for now, with Mac in testing and iPhone and iPad coming. <a href="https://github.com/mamesj/fulldex/releases/latest">All files and what's new</a>.</div>
 
       <div class="support glass" id="support">
         <div><h3><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 22.4 12 21 12 21z"/></svg> Enjoying FullDex?</h3><p>FullDex is free and always will be, with no ads and no account. If it has given you something, a donation keeps it going and helps cover the hours behind each update. Never expected, always appreciated.</p></div>
@@ -496,6 +498,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
     <nav>
       <a href="https://github.com/mamesj/fulldex">GitHub</a>
       <a href="https://discord.gg/pnGeMYyJR">Discord</a>
+      <a href="/guide/">Setup guide</a>
       <a href="/privacy/">Privacy Policy</a>
       <a href="https://github.com/mamesj/fulldex/issues">Help</a>
       <a href="https://buymeacoffee.com/mamesj">Donate</a>
@@ -513,13 +516,13 @@ var nav=$('nav');function onScroll(){nav.classList.toggle('scrolled',window.scro
 
 /* ---------- devices: one list for the hero frame and the download picker ---------- */
 var DEV=[
- {id:'windows',n:'Windows PC',kind:'monitor',ds:1,gba:1,n3:'beta',req:'Windows 10 or 11, 64-bit',res:'Up to 4K at 60 fps',files:['pokemon-ds-wide-pc-windows-x86_64.zip'],note:'3DS games are built once from your own dump, in about five minutes.'},
- {id:'handheld',n:'Windows handhelds',sub:'ROG Ally, Legion Go, MSI Claw',kind:'handheld',ds:1,gba:1,n3:'beta',req:'Windows 10 or 11, 64-bit',res:'Fills the built-in screen, controls ready',files:['pokemon-ds-wide-pc-windows-x86_64.zip'],note:'The same download as a Windows PC.'},
- {id:'deck',n:'Steam Deck and Linux',kind:'deck',ds:1,gba:1,n3:'beta',req:'64-bit Linux with glibc 2.38 or newer',res:'720p on the Deck’s 1280x800 screen',files:['pokemon-ds-wide-pc-linux-x86_64.AppImage|AppImage','pokemon-ds-wide-pc-linux-x86_64.tar.gz|tar.gz'],note:'The AppImage installs neatly with Gear Lever on the Deck.'},
- {id:'mac',n:'Mac',kind:'laptop',ds:1,gba:1,n3:'testing',req:'macOS 11 or newer, Apple silicon or Intel',res:'A MacBook Air M1 holds 60 fps at 1080p',files:['pokemon-ds-wide-pc-macos-arm64.zip|Apple silicon','pokemon-ds-wide-pc-macos-x86_64.zip|Intel Mac'],note:'The 3DS games are being tested on Mac now.'},
- {id:'android',n:'Android',kind:'phone',ds:1,gba:1,n3:'beta',req:'Android 7 or newer, 64-bit',res:'Fills a 20:9 phone screen',files:['pokemon-ds-wide-android.apk'],note:'Touch controls, or any Bluetooth controller.'},
- {id:'ios',n:'iPhone and iPad',kind:'iphone',ds:1,gba:1,n3:'soon',req:'iOS 14 or newer, sideloaded',res:'Best on an iPhone 13 or newer',files:['pokemon-ds-wide-ios.ipa'],note:'Install with SideStore or AltStore.'},
- {id:'switch',n:'Nintendo Switch',sub:'Homebrew',kind:'switch',ds:1,gba:1,n3:'beta',req:'A Switch running homebrew',res:'720p, handheld or docked',files:['pokemon-ds-wide-all-switch.zip'],note:'3DS games are set up from FullDex on a Windows PC with Put On My Switch.'}
+ {id:'windows',n:'Windows PC',kind:'monitor',ds:1,gba:1,n3:'beta',req:'Windows 10 or 11, 64-bit',res:'Up to 4K at 60 fps',files:['pokemon-ds-wide-pc-windows-x86_64.zip'],steps:['Unzip it anywhere (not inside Program Files).','Put your ROMs in its <code>roms</code> folder.','Start <b>Pokemon Fulldex.exe</b> and pick a game. If Windows warns, choose More info, then Run anyway.'],note:'3DS games are built once from your own dump, in about five minutes.'},
+ {id:'handheld',n:'Windows handhelds',sub:'ROG Ally, Legion Go, MSI Claw',kind:'handheld',ds:1,gba:1,n3:'beta',req:'Windows 10 or 11, 64-bit',res:'Fills the built-in screen, controls ready',files:['pokemon-ds-wide-pc-windows-x86_64.zip'],steps:['Unzip it anywhere (not inside Program Files).','Put your ROMs in its <code>roms</code> folder.','Start <b>Pokemon Fulldex.exe</b> and pick a game. Controls work straight away.'],note:'The same download as a Windows PC.'},
+ {id:'deck',n:'Steam Deck and Linux',kind:'deck',ds:1,gba:1,n3:'beta',req:'64-bit Linux with glibc 2.38 or newer',res:'720p on the Deck’s 1280x800 screen',files:['pokemon-ds-wide-pc-linux-x86_64.AppImage|AppImage','pokemon-ds-wide-pc-linux-x86_64.tar.gz|tar.gz'],steps:['Add the AppImage to Gear Lever, or allow it to run as a program.','Start it, press <b>O</b> to open its <code>roms</code> folder and put your ROMs there.','On the Deck, add it to Steam as a Non-Steam Game and play from Gaming Mode.'],note:'The AppImage installs neatly with Gear Lever on the Deck.'},
+ {id:'mac',n:'Mac',kind:'laptop',ds:1,gba:1,n3:'testing',req:'macOS 11 or newer, Apple silicon or Intel',res:'A MacBook Air M1 holds 60 fps at 1080p',files:['pokemon-ds-wide-pc-macos-arm64.zip|Apple silicon','pokemon-ds-wide-pc-macos-x86_64.zip|Intel Mac'],steps:['Unzip it and drag <b>Pokemon Fulldex</b> into Applications.','Open it once, then System Settings &gt; Privacy &amp; Security &gt; <b>Open Anyway</b>.','Press <b>O</b> to open its <code>roms</code> folder and put your ROMs there.'],note:'The 3DS games are being tested on Mac now.'},
+ {id:'android',n:'Android',kind:'phone',ds:1,gba:1,n3:'beta',req:'Android 7 or newer, 64-bit',res:'Fills a 20:9 phone screen',files:['pokemon-ds-wide-android.apk'],steps:['Open the APK and allow installing from your browser.','Put your ROMs in a folder on the phone.','Start FullDex, allow file access and pick that folder.'],note:'Touch controls, or any Bluetooth controller.'},
+ {id:'ios',n:'iPhone and iPad',kind:'iphone',ds:1,gba:1,n3:'soon',req:'iOS 14 or newer, sideloaded',res:'Best on an iPhone 13 or newer',files:['pokemon-ds-wide-ios.ipa'],steps:['Sideload the IPA with SideStore, AltStore or Sideloadly.','Turn on Developer Mode and trust your Apple ID.','Put your ROMs in Files &gt; On My iPhone &gt; Pokemon Fulldex &gt; <code>roms</code>.'],note:'Install with SideStore or AltStore.'},
+ {id:'switch',n:'Nintendo Switch',sub:'Homebrew',kind:'switch',ds:1,gba:1,n3:'beta',req:'A Switch running homebrew',res:'720p, handheld or docked',files:['pokemon-ds-wide-all-switch.zip'],steps:['Unzip it to the root of the SD card.','Put your ROMs in <code>/switch/pokemon-ds-wide/roms/</code>.','Hold <b>R</b> while starting any game, then pick FullDex.'],note:'3DS games are set up from FullDex on a Windows PC with Put On My Switch.'}
 ];
 function badge(c,label,v){var cls=v===1?'yes':v==='beta'?'beta':'soon',t=v===1?'✓':v==='beta'?'Beta':v==='testing'?'In testing':'Soon';return '<span class="badge '+cls+'"><i>'+label+'</i> '+t+'</span>'}
 var SIZE={},curDev=null;
@@ -537,6 +540,7 @@ function pickDev(id,from){
    '<div class="matrix">'+m('DS',d.ds,'Black 2 to Diamond, nine games')+m('GBA',d.gba,'Emerald, Ruby, Sapphire, FireRed, LeafGreen')+m('3DS',d.n3==='beta'?'beta':d.n3,n3t)+'</div>'+
    '<ul class="facts"><li><b>Needs</b><br>'+d.req+'</li><li><b>Picture</b><br>'+d.res+'</li></ul>'+
    '<p style="color:var(--soft);font-size:15px">'+d.note+'</p><div class="files">'+files+'</div>'+
+   '<ol class="dsteps">'+d.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="dguide"><a href="/guide/#'+(d.id==='handheld'?'windows':d.id)+'">Full setup guide</a>'+(d.n3==='beta'?' · <a href="/guide/#three">Setting up the 3DS games</a>':'')+'</p>'+
    '<div class="files">'+d.files.map(function(x){var f=x.split('|')[0];return '<span class="f">'+f+(SIZE[f]?' · '+Math.round(SIZE[f]/1048576)+' MB':'')+'</span>'}).join('')+'</div>';
   var hb=$('heroDl');hb.textContent='Download for '+d.n;hb.href='#download';
 }

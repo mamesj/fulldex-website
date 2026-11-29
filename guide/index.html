@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setup Guide | FullDex</title>
+<meta name="description" content="How to set up FullDex on Windows, Steam Deck and Linux, Mac, Android, iPhone and iPad and the Switch, the 3DS games, and answers to common questions.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --ground:#0b1118; --ground-2:#111b25; --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.10);
+  --edge:rgba(255,255,255,.16); --edge-hi:rgba(255,255,255,.34); --ink:#f3f7fb; --soft:#c2cfdb; --muted:#8e9fb0;
+  --accent:#7fc3ff; --beta:#ffcf6b;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:20px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(127,195,255,.12),transparent 60%),var(--ground);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px;padding:11px 18px;border-radius:12px;border:1px solid var(--edge-hi);background:var(--glass-2);color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.primary{background:#fff;color:#0b1118;border-color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;color:#e6eef6;word-break:break-word}
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,17,24,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--edge);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:22px;text-decoration:none;color:var(--ink);margin-right:auto}
+header.top a.l{text-decoration:none;font-weight:700;font-size:15px;color:var(--soft)}
+@media (max-width:640px){header.top a.l{display:none}}
+.hero{padding-block:56px 28px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:900;font-stretch:112%;line-height:1;margin-top:10px}
+.hero p{color:var(--soft);max-width:62ch;margin-top:16px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.own{margin-top:22px;padding:16px 20px;color:var(--soft);font-size:15px}
+.own b{color:var(--ink)}
+section{padding-block:34px}
+section>h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;font-stretch:110%;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{padding:24px;scroll-margin-top:80px;min-width:0}
+.card h3{font-size:22px;font-weight:900;font-stretch:108%;display:flex;align-items:center;gap:10px}
+.card .need{color:var(--muted);font-size:14px;margin:4px 0 14px}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;position:relative;padding-left:40px;color:var(--soft)}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:rgba(127,195,255,.16);border:1px solid rgba(127,195,255,.45);color:var(--accent);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps b{color:var(--ink)}
+.tip{margin-top:14px;font-size:14px;color:var(--muted)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,207,107,.14);color:var(--beta);border:1px solid rgba(255,207,107,.4)}
+.three{padding:26px}
+.three .grid{margin-top:16px}
+.faq{display:grid;gap:10px}
+details{padding:0;border-radius:16px}
+details summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details .a{padding:0 22px 20px;color:var(--soft)}
+details .a p+p{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+td{padding:8px 10px;border-top:1px solid var(--edge);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:700;width:38%}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--edge);margin-top:40px;padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--soft);margin-right:16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">FullDex</a>
+  <a class="l" href="#devices">Devices</a>
+  <a class="l" href="#three">3DS games</a>
+  <a class="l" href="#faq">Questions</a>
+  <a class="btn primary" href="/#download">Download</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="eyebrow">Setup guide</span>
+  <h1>Up and playing in a few minutes.</h1>
+  <p>Pick your device, follow the steps, and FullDex finds your games by itself. Everything here is in more detail on <a href="https://github.com/mamesj/fulldex#install">GitHub</a>, and inside each download as a HOW-TO file.</p>
+  <div class="jump">
+    <a class="btn" href="#windows">Windows PC</a><a class="btn" href="#deck">Steam Deck and Linux</a><a class="btn" href="#mac">Mac</a><a class="btn" href="#android">Android</a><a class="btn" href="#ios">iPhone and iPad</a><a class="btn" href="#switch">Switch</a><a class="btn" href="#three">3DS games</a>
+  </div>
+  <div class="own glass"><b>Bring your own games.</b> FullDex doesn't include any games. You play your own dumps of the games you own: DS and GBA ROMs (<code>.nds</code>, <code>.gba</code>) and, for the 3DS games, your own <code>.3ds</code> dump.</div>
+</div>
+
+<section id="devices"><div class="wrap">
+  <span class="eyebrow">Your device</span>
+  <h2>Set it up</h2>
+  <div class="grid">
+    <article class="card glass" id="windows">
+      <h3>Windows PC and handhelds</h3>
+      <p class="need">Windows 10 or 11, 64-bit. Also the ROG Ally, Legion Go and MSI Claw.</p>
+      <ol class="steps">
+        <li><b>Download</b> <code>pokemon-ds-wide-pc-windows-x86_64.zip</code> and <b>unzip it</b> anywhere (not inside Program Files).</li>
+        <li>Put your ROMs in its <code>roms</code> folder. Any file names work.</li>
+        <li>Start <b>Pokemon Fulldex.exe</b>. If Windows warns about an unknown publisher, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Pick a game and play. <b>Esc</b> (or Start on a controller) opens the pause menu.</li>
+      </ol>
+      <p class="tip">F11 switches between fullscreen and a window. Any controller works; hold the right trigger to fast forward.</p>
+    </article>
+
+    <article class="card glass" id="deck">
+      <h3>Steam Deck and Linux</h3>
+      <p class="need">64-bit Linux from late 2023 on (Ubuntu 24.04, Fedora 39, SteamOS 3.5 or newer).</p>
+      <ol class="steps">
+        <li><b>Download</b> the <code>.AppImage</code> and add it to <b>Gear Lever</b> (it then updates itself), or make it runnable: right-click &gt; Properties &gt; Allow executing as program.</li>
+        <li>Start it and press <b>O</b> in the game list to open its <code>roms</code> folder. Put your ROMs there.</li>
+        <li>On the Deck, in Desktop Mode: Steam &gt; <b>Games &gt; Add a Non-Steam Game</b>, pick the AppImage (file type: All Files), then start it from your library in Gaming Mode.</li>
+      </ol>
+      <p class="tip">On the Deck, set Graphics &gt; 3D Resolution to 720P. The <code>tar.gz</code> download works the same way: unpack it and run <code>pokemon-ds-wide</code>.</p>
+    </article>
+
+    <article class="card glass" id="mac">
+      <h3>Mac</h3>
+      <p class="need">macOS 11 or newer. Apple silicon (M1 and newer) or Intel.</p>
+      <ol class="steps">
+        <li><b>Download</b> the one for your Mac (Apple menu &gt; About This Mac shows your chip), unzip it and drag <b>Pokemon Fulldex</b> into Applications.</li>
+        <li>Open it once. macOS says it can't check the app: click <b>Done</b>, then System Settings &gt; <b>Privacy &amp; Security</b> &gt; <b>Open Anyway</b>.</li>
+        <li>Press <b>O</b> in the game list: the Finder opens its <code>roms</code> folder. Put your ROMs there.</li>
+      </ol>
+      <p class="tip">The 3DS games are being tested on the Mac now.</p>
+    </article>
+
+    <article class="card glass" id="android">
+      <h3>Android</h3>
+      <p class="need">Android 7 or newer on a 64-bit phone or handheld.</p>
+      <ol class="steps">
+        <li><b>Download</b> <code>pokemon-ds-wide-android.apk</code> on the phone and open it. Allow installing apps from your browser when asked. If Play Protect warns, choose <b>More details</b>, then <b>Install anyway</b>.</li>
+        <li>Put your ROMs in a folder on the phone, for example <code>ROMs</code> in its storage.</li>
+        <li>Start FullDex, allow access to files and <b>pick that folder</b>. Tap a game twice to play.</li>
+      </ol>
+      <p class="tip">MENU at the top opens the pause menu. A Bluetooth controller hides the on-screen buttons.</p>
+    </article>
+
+    <article class="card glass" id="ios">
+      <h3>iPhone and iPad</h3>
+      <p class="need">iOS 14 or newer, sideloaded with your own Apple ID (a free one works).</p>
+      <ol class="steps">
+        <li>Install a sideloading tool: <b>SideStore</b> or <b>AltStore</b>, or Sideloadly on a PC or Mac.</li>
+        <li>Give it <code>pokemon-ds-wide-ios.ipa</code> with your Apple ID.</li>
+        <li>On the iPhone, turn on Settings &gt; Privacy &amp; Security &gt; <b>Developer Mode</b>, then trust your Apple ID in Settings &gt; General &gt; VPN &amp; Device Management.</li>
+        <li>Put your ROMs in the Files app: On My iPhone &gt; Pokemon Fulldex &gt; <code>roms</code>. Tap a game twice to play.</li>
+      </ol>
+      <p class="tip">With a free Apple ID, sideload it again every 7 days (AltStore and SideStore can do it for you). Your saves stay.</p>
+    </article>
+
+    <article class="card glass" id="switch">
+      <h3>Nintendo Switch</h3>
+      <p class="need">A Switch running homebrew (Atmosphère).</p>
+      <ol class="steps">
+        <li><b>Unzip</b> <code>pokemon-ds-wide-all-switch.zip</code> to the root of the SD card. It makes <code>/switch/pokemon-ds-wide/</code>.</li>
+        <li>Copy your ROMs into <code>/switch/pokemon-ds-wide/roms/</code>.</li>
+        <li><b>Hold R</b> while starting any game to open the Homebrew Menu, pick FullDex, then the game.</li>
+      </ol>
+      <p class="tip">+ opens the pause menu. Settings &gt; HOME MENU ICONS puts each game on the HOME Menu (needs sigpatches).</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="three"><div class="wrap">
+  <span class="eyebrow">3DS games <span class="tag">Beta</span></span>
+  <h2>Setting up the 3DS games</h2>
+  <div class="three glass">
+    <p style="color:var(--soft);max-width:70ch">Omega Ruby, Alpha Sapphire, X, Y, Ultra Sun and Ultra Moon play natively at 60 fps from your own <code>.3ds</code> dump. FullDex builds each game's code once from your dump for the best speed. They show up in the <b>3DS Beta</b> tab. It's a beta, so back up your saves.</p>
+    <div class="grid">
+      <div class="card glass" style="padding:20px">
+        <h3>Windows, Linux and Steam Deck</h3>
+        <ol class="steps" style="margin-top:12px">
+          <li>Put your <code>.3ds</code> dump in the <code>roms</code> folder.</li>
+          <li>Pick the game. The first time, FullDex builds it: <b>5 to 15 minutes</b>, and the list shows how it's going.</li>
+          <li>Then it plays straight away every time.</li>
+        </ol>
+      </div>
+      <div class="card glass" style="padding:20px">
+        <h3>Android</h3>
+        <ol class="steps" style="margin-top:12px">
+          <li>Put your <code>.3ds</code> in your ROMs folder and pick the game. It's copied into FullDex once (about 2 GB) and starts.</li>
+          <li>For the best speed, open the game's menu and choose <b>Build For Best Speed</b> (about 25 minutes, keep it plugged in).</li>
+          <li>Or build it on a Windows PC with <b>Put On My Phone</b> and choose <b>Use Game Code From PC</b>.</li>
+        </ol>
+      </div>
+      <div class="card glass" style="padding:20px">
+        <h3>Switch</h3>
+        <ol class="steps" style="margin-top:12px">
+          <li>On a Windows PC, put your <code>.3ds</code> in FullDex's <code>roms</code> folder.</li>
+          <li>Open the game's <b>Game Options</b> and choose <b>Put On My Switch</b>.</li>
+          <li>Pick the Switch's SD card (or <b>Save To A Folder Instead</b> and copy that folder into <code>/switch/</code>), and wait for every step to finish.</li>
+          <li>Put the card back and choose the game in the <b>3DS Beta</b> tab.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="tip" style="margin-top:16px">Mac: being tested now. iPhone and iPad: later. If a setup step fails, keep the first failing step and its log and <a href="https://github.com/mamesj/fulldex/issues">report it</a>.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <span class="eyebrow">Questions</span>
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details class="glass"><summary>Where do I get the games?</summary><div class="a"><p>From your own cartridges. FullDex doesn't include or link to any games. Dump the games you own and put the files in FullDex's ROMs folder.</p></div></details>
+    <details class="glass"><summary>Why isn't my game showing up?</summary><div class="a"><p>Check that it's in the ROMs folder FullDex uses: press <b>O</b> in the game list on a PC or Mac to open it. The file has to be a <code>.nds</code>, <code>.gba</code> or <code>.3ds</code> (a <code>.zip</code> works for DS games). Supported games are recognised whatever the file is called; anything else still plays, without widescreen.</p><p>Which versions and languages are supported: <a href="https://github.com/mamesj/fulldex#supported-games">Supported games</a>.</p></div></details>
+    <details class="glass"><summary>Where do my saves go?</summary><div class="a">
+      <p>In a <code>saves</code> folder FullDex makes for you. A game's menu &gt; <b>Manage Saves</b> shows its save, backups and save states, and can export or import a save.</p>
+      <div class="tw"><table>
+        <tr><td>Windows and Linux</td><td>the <code>saves</code> folder beside the program</td></tr>
+        <tr><td>Linux AppImage and Steam Deck</td><td><code>~/.local/share/pokemon-ds-wide/saves</code></td></tr>
+        <tr><td>Mac</td><td><code>~/Library/Application Support/Pokemon DS Widescreen/saves</code></td></tr>
+        <tr><td>Android</td><td>a <code>saves</code> folder in your ROMs folder</td></tr>
+        <tr><td>iPhone and iPad</td><td>Files app: On My iPhone &gt; Pokemon Fulldex &gt; <code>saves</code></td></tr>
+        <tr><td>Switch</td><td><code>/switch/pokemon-ds-wide/saves/</code></td></tr>
+      </table></div></div></details>
+    <details class="glass"><summary>Can I carry on from my existing save?</summary><div class="a"><p>Yes: from another emulator, a flash cart or your real cartridge. Copy your <code>.sav</code> into the saves folder under the game's name, for example <code>black2.sav</code>, <code>soulsilver.sav</code> or <code>emerald.sav</code>. The full list of names is on <a href="https://github.com/mamesj/fulldex#use-your-own-save">GitHub</a>.</p></div></details>
+    <details class="glass"><summary>Do ROM hacks work?</summary><div class="a"><p>Yes. Hacks of the supported games (Renegade Platinum, Volt White 2 Redux, Blaze Black, Monomyth, Radical Red, Unbound and more) show up under their own names with their own saves, and in widescreen where it's been made for them. Put the patched ROM in the ROMs folder, or the patch file beside your clean ROM.</p></div></details>
+    <details class="glass"><summary>How do updates work?</summary><div class="a"><p>FullDex checks for updates when the game list opens: choose <b>Install</b> or <b>Later</b> (or Settings &gt; Help &gt; Check For Updates). Your ROMs, saves and settings stay where they are. On Android it uses Android's installer; on a Mac, iPhone or iPad it opens the download page.</p></div></details>
+    <details class="glass"><summary>It's running slowly. What can I change?</summary><div class="a"><p>Lower Graphics &gt; 3D Resolution (720P suits the Steam Deck and phones), turn on Lower Detail When Busy, or turn 60 FPS off. On the Switch, overclocking with sys-clk helps most.</p></div></details>
+    <details class="glass"><summary>Something went wrong. Where do I get help?</summary><div class="a"><p>Ask on <a href="https://discord.gg/pnGeMYyJR">Discord</a>, or use <b>Report A Bug</b> in FullDex's settings, or open an issue on <a href="https://github.com/mamesj/fulldex/issues">GitHub</a> with your <code>game.log</code>.</p></div></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>FullDex is an independent community project, not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Play only games you own.</p>
+  <nav><a href="/">Home</a><a href="/#download">Download</a><a href="https://github.com/mamesj/fulldex">GitHub</a><a href="https://discord.gg/pnGeMYyJR">Discord</a><a href="/privacy/">Privacy Policy</a></nav>
+</div></footer>
+</body>
+</html>
