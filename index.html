@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://fulldex.co.uk/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d141b">
+<script>try{if(localStorage.getItem('fd-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,6 +282,31 @@ footer .legal{max-width:70ch}
 .files .f{font:600 12px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* light theme: the header's sun and moon button switches, kept in this browser */
+.themebtn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--edge-hi);background:var(--glass-2);color:var(--ink);cursor:pointer;padding:0;flex:none}
+.themebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.themebtn .sun{display:none}
+:root[data-theme="light"] .themebtn .sun{display:block}
+:root[data-theme="light"] .themebtn .moon{display:none}
+.xbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:-4px}
+.xbtns .btn{font-size:14px;padding:9px 14px}
+:root[data-theme="light"]{--ground:#eef3f8;--ground-2:#e2eaf2;--glass:rgba(255,255,255,.75);--glass-2:rgba(255,255,255,.92);--edge:rgba(11,17,24,.13);--edge-hi:rgba(11,17,24,.28);--ink:#0b1118;--soft:#324557;--muted:#5b6d7e;--accent:#0b6bbd;--beta:#9a6200;color-scheme:light}
+:root[data-theme="light"] .glass{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(11,17,24,.08)}
+:root[data-theme="light"] .nav.scrolled{background:rgba(238,243,248,.86)}
+:root[data-theme="light"] .nav a.l:hover,:root[data-theme="light"] footer a:hover,:root[data-theme="light"] .chips button:hover{color:var(--ink)}
+:root[data-theme="light"] .btn:hover{background:#fff}
+:root[data-theme="light"] .btn.primary,:root[data-theme="light"] .tabs button[aria-selected="true"],:root[data-theme="light"] .chips button[aria-pressed="true"],:root[data-theme="light"] .seg button[aria-pressed="true"]{background:#0b1118;color:#fff;border-color:#0b1118}
+:root[data-theme="light"] .pill,:root[data-theme="light"] .trust li#dlCount{background:rgba(11,17,24,.06);color:var(--ink)}
+:root[data-theme="light"] .hero2 .copy p,:root[data-theme="light"] .hero .side p{color:var(--soft)}
+:root[data-theme="light"] .glist button,:root[data-theme="light"] .dlist button,:root[data-theme="light"] .matrix div{background:rgba(11,17,24,.035)}
+:root[data-theme="light"] .glist button:hover,:root[data-theme="light"] .dlist button:hover{background:rgba(11,17,24,.07)}
+:root[data-theme="light"] .glist button[aria-pressed="true"],:root[data-theme="light"] .dlist button[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+:root[data-theme="light"] .plat:hover,:root[data-theme="light"] .plat.you,:root[data-theme="light"] .comm a:hover{border-color:var(--ink)}
+:root[data-theme="light"] .note b,:root[data-theme="light"] .facts b,:root[data-theme="light"] footer .legal b{color:var(--ink)!important}
+:root[data-theme="light"] .badge.yes{border-color:rgba(23,128,74,.45);color:#17804a}
+:root[data-theme="light"] .mtrack a{background:rgba(255,255,255,.7)!important}
+:root[data-theme="light"] .mtrack a.on{color:#fff;background:#0b1118;border-color:#0b1118}
+@media (max-width:860px){:root[data-theme="light"] .dlist button[aria-pressed="true"]{background:#0b1118;color:#fff;border-color:#0b1118}}
 </style>
 <script>/* safety net: if a script on the page fails, show every section anyway */
 window.addEventListener('error',function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})});
@@ -298,8 +324,10 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
     <a class="l" href="#hub">Hub</a>
     <a class="l" href="#features">Features</a>
     <a class="l" href="/guide/">Guide</a>
+    <a class="l" href="/docs/">Docs</a>
     <a class="l" href="https://discord.gg/pnGeMYyJR">Discord</a>
     <a class="l" href="https://github.com/mamesj/fulldex">GitHub</a>
+    <button class="themebtn" type="button" aria-label="Switch to light" aria-pressed="false" style="margin-right:-12px"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn" href="#support" style="margin-right:8px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Donate</a>
     <a class="btn primary" href="#download">Download</a>
   </div>
@@ -473,7 +501,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
         <div class="glass reveal"><span class="when">GBA</span><h3>Shiny Alert, Move Advice, EXP Share</h3><p>New options in Settings for the GBA games, from Egg Preview to No HMs Needed.</p></div>
         <div class="glass reveal"><span class="when">Everywhere</span><h3>Easier to start, smoother to play</h3><p>First-start setup, an Add ROMs button, Report A Bug, and smoother fast forward on phones, the Switch and the Steam Deck.</p></div>
       </div>
-      <p class="realnote"><a href="https://github.com/mamesj/fulldex/releases/latest">Everything in 1.8</a></p>
+      <p class="realnote"><a href="/releases/1.8/">Everything in 1.8</a> &middot; <a href="/releases/">Every release</a></p>
     </div>
   </section>
 
@@ -485,7 +513,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
         <div class="dlist" id="dlist" role="group" aria-label="Your device"></div>
         <div class="dcard glass" id="dcard" aria-live="polite"></div>
       </div>
-      <div class="note glass"><b>Bring your own games.</b> FullDex doesn't include any. Put your own dumps in its ROMs folder and it does the rest (<a href="/guide/">setup guide</a>). The 3DS games are a beta: on Windows, Linux, Android and Switch for now, with Mac in testing and iPhone and iPad coming. <a href="https://github.com/mamesj/fulldex/releases/latest">All files and what's new</a>.</div>
+      <div class="note glass"><b>Bring your own games.</b> FullDex doesn't include any. Put your own dumps in its ROMs folder and it does the rest (<a href="/guide/">setup guide</a>). The 3DS games are a beta: on Windows, Linux, Android and Switch for now, with Mac in testing and iPhone and iPad coming. <a href="https://github.com/mamesj/fulldex/releases/latest">All files</a> and <a href="/releases/">what's new</a>.</div>
 
       <div class="support glass" id="support">
         <div><h3><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="fill:#ff5d7a"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.3h2c.7-1.1 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 22.4 12 21 12 21z"/></svg> Enjoying FullDex?</h3><p>FullDex is free and always will be, with no ads and no account. If it has given you something, a donation keeps it going and helps cover the hours behind each update. Never expected, always appreciated.</p></div>
@@ -502,6 +530,9 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
         <a class="glass" href="https://discord.gg/pnGeMYyJR"><h3>Discord</h3><p>Help, trade partners, themes and what's coming next.</p></a>
         <a class="glass" href="https://github.com/mamesj/fulldex/issues/new?template=bug_report.yml"><h3>Report a bug</h3><p>On GitHub, with your game.log, so it can be fixed for everyone.</p></a>
         <a class="glass" href="#support"><h3>Support FullDex</h3><p>Free, always. Tips are welcome but never expected.</p></a>
+        <a class="glass" href="https://github.com/mamesj/fulldex/issues/new?template=feature_request.yml&amp;title=%5BGame%5D%20"><h3>Request a game</h3><p>A game or ROM hack version you'd like to play. Check Compatibility first.</p></a>
+        <a class="glass" href="https://github.com/mamesj/fulldex/issues/new?template=feature_request.yml"><h3>Suggest a feature</h3><p>Something FullDex could do, or do better.</p></a>
+        <a class="glass" href="/docs/"><h3>Read the docs</h3><p>How every feature works, every setting, and fixes for common problems.</p></a>
       </div>
     </div>
   </section>
@@ -516,8 +547,11 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
       <a href="https://github.com/mamesj/fulldex">GitHub</a>
       <a href="https://discord.gg/pnGeMYyJR">Discord</a>
       <a href="/guide/">Setup guide</a>
+      <a href="/docs/">Docs</a>
+      <a href="/compatibility/">Compatibility</a>
+      <a href="/releases/">Releases</a>
       <a href="/privacy/">Privacy Policy</a>
-      <a href="https://github.com/mamesj/fulldex/issues">Help</a>
+      <a href="/docs/faq/">Help</a>
       <a href="https://buymeacoffee.com/mamesj">Donate</a>
     </nav>
   </div>
@@ -527,6 +561,7 @@ setTimeout(function(){if(!window.FD_OK)document.querySelectorAll('.reveal').forE
 (function(){
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var REL='https://github.com/mamesj/fulldex/releases/latest/download/';
+var LATEST='FullDex 1.8'; /* replaced by the newest release's number from GitHub, below */
 function $(id){return document.getElementById(id)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 var nav=$('nav');function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -543,8 +578,8 @@ var DEV=[
  {id:'handheld',n:'Windows handhelds',sub:'ROG Ally, Legion Go, MSI Claw',kind:'handheld',ds:1,gba:1,n3:'beta',req:'Windows 10 or 11, 64-bit',res:'Fills the built-in screen, controls ready',files:['pokemon-ds-wide-pc-windows-x86_64.zip'],steps:['Unzip it anywhere (not inside Program Files).','Put your ROMs in its <code>roms</code> folder.','Start <b>Pokemon Fulldex.exe</b> and pick a game. Controls work straight away.'],note:'The same download as a Windows PC.'},
  {id:'deck',n:'Steam Deck and Linux',kind:'deck',ds:1,gba:1,n3:'beta',req:'64-bit Linux with glibc 2.38 or newer',res:'720p on the Deck’s 1280x800 screen',files:['pokemon-ds-wide-pc-linux-x86_64.AppImage|AppImage','pokemon-ds-wide-pc-linux-x86_64.tar.gz|tar.gz'],steps:['Add the AppImage to Gear Lever, or allow it to run as a program.','Start it, press <b>O</b> to open its <code>roms</code> folder and put your ROMs there.','On the Deck, add it to Steam as a Non-Steam Game and play from Gaming Mode.'],note:'The AppImage installs neatly with Gear Lever on the Deck.'},
  {id:'mac',n:'Mac',kind:'laptop',ds:1,gba:1,n3:'testing',req:'macOS 11 or newer, Apple silicon or Intel',res:'A MacBook Air M1 holds 60 fps at 1080p',files:['pokemon-ds-wide-pc-macos-arm64.zip|Apple silicon','pokemon-ds-wide-pc-macos-x86_64.zip|Intel Mac'],steps:['Unzip it and drag <b>Pokemon Fulldex</b> into Applications.','Open it once, then System Settings &gt; Privacy &amp; Security &gt; <b>Open Anyway</b>.','Press <b>O</b> to open its <code>roms</code> folder and put your ROMs there.'],note:'The 3DS games are being tested on Mac now.'},
- {id:'android',n:'Android',kind:'phone',ds:1,gba:1,n3:'beta',req:'Android 7 or newer, 64-bit',res:'Fills a 20:9 phone screen',files:['pokemon-ds-wide-android.apk'],steps:['Open the APK and allow installing from your browser.','In the Files app, make a folder called <code>ROMs</code> in your phone\'s storage (Internal storage &gt; <code>ROMs</code>) and copy your <code>.nds</code>, <code>.gba</code> and <code>.3ds</code> files into it.','Start FullDex, allow file access, and pick that <code>ROMs</code> folder when it asks.'],note:'Touch controls, or any Bluetooth controller.'},
- {id:'ios',n:'iPhone and iPad',kind:'iphone',ds:1,gba:1,n3:'soon',req:'iOS 14 or newer, sideloaded',res:'Best on an iPhone 13 or newer',files:['pokemon-ds-wide-ios.ipa'],steps:['Sideload the IPA with SideStore, AltStore or Sideloadly.','Turn on Developer Mode and trust your Apple ID.','Put your ROMs in Files &gt; On My iPhone &gt; Pokemon Fulldex &gt; <code>roms</code>.'],note:'Install with SideStore or AltStore.'},
+ {id:'android',n:'Android',kind:'phone',ds:1,gba:1,n3:'beta',req:'Android 7 or newer, 64-bit',res:'Fills a 20:9 phone screen',files:['pokemon-ds-wide-android.apk'],steps:['Open the APK and allow installing from your browser.','In the Files app, make a folder called <code>ROMs</code> in your phone\'s storage (Internal storage &gt; <code>ROMs</code>) and copy your <code>.nds</code>, <code>.gba</code> and <code>.3ds</code> files into it.','Start FullDex, allow file access, and pick that <code>ROMs</code> folder when it asks.'],note:'Touch controls, or any Bluetooth controller.',extra:'<a class="btn" href="obtainium://add/https://github.com/mamesj/fulldex">Add to Obtainium</a><span style="color:var(--muted);font-size:13px;align-self:center">Obtainium installs it and keeps it up to date.</span>'},
+ {id:'ios',n:'iPhone and iPad',kind:'iphone',ds:1,gba:1,n3:'soon',req:'iOS 14 or newer, sideloaded',res:'Best on an iPhone 13 or newer',files:['pokemon-ds-wide-ios.ipa'],steps:['Sideload the IPA with SideStore, AltStore or Sideloadly.','Turn on Developer Mode and trust your Apple ID.','Put your ROMs in Files &gt; On My iPhone &gt; Pokemon Fulldex &gt; <code>roms</code>.'],note:'Install with SideStore or AltStore.',extra:'<a class="btn" href="altstore://source?url=https://fulldex.co.uk/altstore.json">Add to AltStore</a><a class="btn" href="sidestore://source?url=https://fulldex.co.uk/altstore.json">Add to SideStore</a><span style="color:var(--muted);font-size:13px;align-self:center">Or add the source by hand: <code>fulldex.co.uk/altstore.json</code></span>'},
  {id:'switch',n:'Nintendo Switch',sub:'Homebrew',kind:'switch',ds:1,gba:1,n3:'beta',req:'A Switch running homebrew',res:'720p, handheld or docked',files:['pokemon-ds-wide-all-switch.zip'],steps:['Unzip it to the root of the SD card.','Put your ROMs in <code>/switch/pokemon-ds-wide/roms/</code>.','Hold <b>R</b> while starting any game, then pick FullDex.'],note:'3DS games are set up from FullDex on a Windows PC with Put On My Switch.'}
 ];
 function badge(c,label,v){var cls=v===1?'yes':v==='beta'?'beta':'soon',t=v===1?'✓':v==='beta'?'Beta':v==='testing'?'In testing':'Soon';return '<span class="badge '+cls+'"><i>'+label+'</i> '+t+'</span>'}
@@ -559,10 +594,10 @@ function pickDev(id,from){
   var m=function(name,v,txt){return '<div class="'+(v?'':'no')+'"><span>'+badge('',name,v)+'</span><b>'+name+'</b><span style="color:var(--soft);font-size:14px">'+txt+'</span></div>'};
   var n3t=d.n3==='beta'?'Omega Ruby, Alpha Sapphire, X, Y, Ultra Sun and Ultra Moon':d.n3==='testing'?'Being tested now':'Coming later';
   var files=d.files.map(function(x,i){var f=x.split('|')[0],l=x.split('|')[1];return '<a class="btn'+(i?'':' primary')+'" href="'+REL+f+'">'+(i?'Or '+l:'Download for '+(l&&d.id==='mac'?d.n+' ('+l+')':d.n))+'</a>'}).join('');
-  c.innerHTML='<div><span class="eyebrow">'+(d.sub||'FullDex 1.8')+'</span><h3>'+d.n+'</h3></div>'+
+  c.innerHTML='<div><span class="eyebrow">'+(d.sub||LATEST)+'</span><h3>'+d.n+'</h3></div>'+
    '<div class="matrix">'+m('DS',d.ds,'Black 2 to Diamond, nine games')+m('GBA',d.gba,'Emerald, Ruby, Sapphire, FireRed, LeafGreen')+m('3DS',d.n3==='beta'?'beta':d.n3,n3t)+'</div>'+
    '<ul class="facts"><li><b>Needs</b><br>'+d.req+'</li><li><b>Picture</b><br>'+d.res+'</li></ul>'+
-   '<p style="color:var(--soft);font-size:15px">'+d.note+'</p><div class="files">'+files+'</div>'+
+   '<p style="color:var(--soft);font-size:15px">'+d.note+'</p><div class="files">'+files+'</div>'+(d.extra?'<div class="xbtns">'+d.extra+'</div>':'')+
    '<ol class="dsteps">'+d.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="dguide"><a href="/guide/#'+(d.id==='handheld'?'windows':d.id)+'">Full setup guide</a>'+(d.n3==='beta'?' · <a href="/guide/#three">Setting up the 3DS games</a>':'')+'</p>'+
    '<div class="files">'+d.files.map(function(x){var f=x.split('|')[0];return '<span class="f">'+f+(SIZE[f]?' · '+Math.round(SIZE[f]/1048576)+' MB':'')+'</span>'}).join('')+'</div>';
   var hb=$('heroDl');hb.textContent='Download for '+d.n;hb.href='#download';
@@ -678,7 +713,8 @@ document.querySelectorAll('.tile video').forEach(function(v){v.removeAttribute('
 /* ---------- live numbers from GitHub: downloads (counted up) and file sizes ---------- */
 try{fetch('https://api.github.com/repos/mamesj/fulldex/releases?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(rs){
   if(!rs||!rs.length)return;var total=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/^pokemon-ds-wide-.*\.(zip|apk|ipa|AppImage|tar\.gz)$/.test(a.name))total+=a.download_count||0})}); /* the programs only: not the checksum and how-to files the updater reads */
-  var latest=rs.filter(function(r){return !r.prerelease&&!r.draft})[0];if(latest)latest.assets.forEach(function(a){SIZE[a.name]=a.size});
+  var latest=rs.filter(function(r){return !r.prerelease&&!r.draft&&/^v\d+\.\d+/.test(r.tag_name)})[0]; /* FullDex itself (v1.8.0, v1.9.0), not the builder tools */
+  if(latest){latest.assets.forEach(function(a){SIZE[a.name]=a.size});var v=latest.tag_name.replace(/^v/,'').replace(/\.0$/,'');LATEST='FullDex '+v}
   if(curDev)pickDev(curDev.id);
   if(total>999){var e=$('dlCount');e.hidden=false;e.textContent=total.toLocaleString('en-GB')+' downloads';if(RM||document.visibilityState!=='visible')return;var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(total*k).toLocaleString('en-GB')+' downloads';if(k<1&&!RM)requestAnimationFrame(step);else e.textContent=total.toLocaleString('en-GB')+' downloads'})(t0)}
 }).catch(function(){})}catch(e){}
@@ -738,5 +774,6 @@ window.FD_OK=1;
 
 })();
 </script>
+<script src="/assets/theme.js" defer></script>
 </body>
 </html>

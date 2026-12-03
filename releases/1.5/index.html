@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FullDex 1.5 | FullDex releases</title>
+<meta name="description" content="What changed in FullDex 1.5, released 15 November 2026.">
+<meta property="og:title" content="FullDex 1.5 | FullDex releases">
+<meta property="og:description" content="What changed in FullDex 1.5, released 15 November 2026.">
+<meta property="og:image" content="https://fulldex.co.uk/assets/og.jpg">
+<meta property="og:url" content="https://fulldex.co.uk/releases/1.5/">
+<meta name="theme-color" content="#0d141b">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<script>try{if(localStorage.getItem('fd-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">FullDex</a>
+  <a class="l" href="/guide/">Setup guide</a><a class="l" href="/docs/">Docs</a><a class="l" href="/compatibility/">Compatibility</a><a class="l" href="/releases/" aria-current="page">Releases</a><a class="l" href="https://github.com/mamesj/fulldex">GitHub</a>
+  <button class="themebtn" type="button" aria-label="Switch to light" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="btn primary" href="/#download">Download</a>
+</div></header>
+<main class="wrap" style="max-width:900px">
+<div class="hero"><span class="eyebrow"><a href="/releases/" style="color:inherit;text-decoration:none">Releases</a> &middot; 15 November 2026</span><h1>FullDex 1.5</h1>
+<p class="lede">An earlier version. The latest is <a href="/releases/1.8/">FullDex 1.8</a>.</p><div class="toc" style="margin-top:18px"><a href="https://github.com/mamesj/fulldex/releases/tag/fulldex-2026-11-15">Downloads on GitHub</a></div></div>
+<article class="notes glass"><h2>New</h2>
+<h3>FullDex Nav: a quick menu on a watch (DS games)</h3>
+<p>Press <strong>L3</strong> (the left stick), <strong>N</strong> on a keyboard, or the new <strong>NAV</strong> button on the touch controls while you play. A watch opens with your shortcuts:
+- <strong>Fly</strong> to any town you've visited
+- <strong>Party</strong>, <strong>Map</strong>, <strong>Pokédex</strong> and <strong>Bag</strong> (the Companion's pages)
+- <strong>Open PC</strong> from anywhere
+- <strong>Repel</strong>: uses the strongest Repel in your Bag (HeartGold, SoulSilver, Platinum, Black, White)
+- <strong>Encounters</strong>: counts the wild Pokémon you meet, shown on its icon
+- <strong>Reset</strong>: press A twice</p>
+<p>Choose its look in <strong>Display, Nav Style</strong>: Modern, Classic, Simple or Wheel. <strong>Encounters On Screen</strong> (Display, off by default) keeps the count in a corner while you play.</p>
+<h3>Tidy folders, and folders of your own (thanks Jeezer)</h3>
+<ul>
+<li>Saves, save states, cheats and FullDex's own settings files now each have a folder. On a phone they live in one <strong>FullDex</strong> folder inside your ROM folder, so the ROM folder keeps only your ROMs.</li>
+<li><strong>Updating moves your files for you, once, carefully</strong>: every file is copied and checked before the original is removed. You'll see a short notice. Changed your mind? <strong>Settings, Game List, Folders</strong> puts everything back as it was.</li>
+<li>If you chose your own saves folder, it's left exactly as it is.</li>
+<li><strong>Save States Folder, Cheats Folder, Settings Folder</strong> (and <strong>Saves Folder</strong> on Android): point any of them at a folder of your own, like a Syncthing or RetroArch folder. What you have is copied there and nothing there is replaced.</li>
+</ul>
+<h3>A fuller Pokédex, read from your own game</h3>
+<p>Battle and shiny pictures, where to find each Pokémon, catch rate, egg groups, weaknesses, TMs, tutors, egg moves and a type filter. The pause menu is now a grid of ten tiles, with the Pokédex on its own tile.</p>
+<h3>The GBA games catch up</h3>
+<ul>
+<li><strong>Companion</strong>: Party, Bag, Location, Battle Info (the foe's whole team), Guide and <strong>Boxes</strong> (withdraw, swap and deposit)</li>
+<li><strong>Use, give and take items</strong> and <strong>teach TMs and HMs</strong> from the Bag</li>
+<li><strong>Gameplay options</strong>: Instant Text, Reusable TMs, Run Indoors, Wild Encounters, Shiny Odds, and Battle, Text, Bike and Surf speeds</li>
+<li><strong>Day and Night</strong>, <strong>Following Pokémon</strong>, and fast-forward music that plays at normal speed</li>
+<li><strong>Fly</strong> to visited towns and <strong>Free Flight</strong> over the map, riding the game's bird, your own Pokémon or something sillier (<strong>Fly On</strong>), with clouds over places you haven't explored yet</li>
+<li>Widescreen for <strong>French, German, Spanish and Italian</strong> Emerald, FireRed and LeafGreen, and <strong>Japanese Emerald</strong></li>
+</ul>
+<h3>Omega Ruby and Alpha Sapphire (3DS, beta)</h3>
+<p>Now on <strong>Windows, Linux and Steam Deck, Android and Switch</strong>, every platform from the same new build. Put your own dump (.3ds) with your ROMs and choose it once to prepare it.
+- <strong>New: Linux and Steam Deck</strong> (x86_64 AppImage and tar.gz), as on Windows: preparing takes 5 to 15 minutes the first time. It uses your system's SDL2, which SteamOS and most desktops have. ARM Linux, Mac, iPhone and iPad still show them as Coming Soon.
+- <strong>Switch</strong>: through the <strong>FullDex Builder 0.1</strong> (Windows), updated with this build.
+- Tested on Windows. Linux, Steam Deck, Android and Switch are built from the same code but not yet tested on real devices: please report anything odd.
+- <strong>Real widescreen</strong> in battles, menus and cutscenes, and smoother <strong>60 fps</strong>, now the default for new players along with the single-screen 16:9 view (your saved settings are kept)
+- <strong>Achievements and cheats built in</strong>, nothing extra to copy
+- <strong>Soft reset</strong>: L + R + Plus + Minus (Controls, Soft Reset; on by default) (#168)
+- <strong>Ultrawide</strong>: Aspect Ratio, Fill Screen uses the whole display, nothing stretched (#158)
+- <strong>ZR fast forward</strong> as Hold or Tap, a touch-scroll menu, and the soaring map
+- <strong>The ending plays smoothly</strong>: shaders for the Champion battle, Hall of Fame, credits and ending added
+- <strong>Save states load</strong> where they didn't before (the PC box screens, among others)
+- Faster video colour conversion
+- <strong>Switch</strong>: Quit returns to FullDex. The FullDex Builder keeps the shaders your Switch finds missing and adds them to every new build</p>
+<h3>Zoom and look around</h3>
+<p>Click the right stick to zoom out on the overworld and look around with the right stick, in the DS and GBA games.</p>
+<h3>Widescreen for popular ROM hacks</h3>
+<ul>
+<li><strong>GBA hacks in widescreen</strong>: Radical Red 4.1, Unbound 2.1.1.1, Emerald Legacy 1.1.4, Inclement Emerald 1.13 and Monomyth 1.1, each with a widescreen patch made for that release. Put the hack's ROM, or its patch beside your ROM, in the ROMs folder as usual.</li>
+<li><strong>Their own pictures and names</strong> in the launcher's GBA tab (Radical Red, Unbound, Emerald Legacy and Monomyth).</li>
+<li><strong>DS hacks tested</strong> and playing in widescreen at 60 fps like their games: Renegade Platinum, Following Renegade Platinum, Sacred Gold, Heartfelt Gold, Volt White 2 Redux and Following White 2.</li>
+</ul>
+<h3>Fly from FullDex's menu (DS games)</h3>
+<p>Fly on the Companion's Location page, Quick Actions and Extras lists the towns you can fly to and takes you there, with the game's own flight (HeartGold, SoulSilver, Platinum, Black, White, Black 2, White 2). It needs a Pokémon that knows Fly, as in the game.</p>
+<h3>Android: a game on your home screen</h3>
+<p>A game's menu has <strong>Add To Phone Home Screen</strong>: a shortcut with the game's picture that starts that game straight away (Android 8 and later).</p>
+<h2>Improved</h2>
+<ul>
+<li><strong>HeartGold and SoulSilver, straighter screens</strong> (thanks CharizardMT): text boxes and the area's name sign without coloured bars sticking out in widescreen, FIGHT's label centred, the Running Shoes button's shoes in the middle, and the X menu flush with the right edge with the Running Shoes bar under it.</li>
+<li><strong>Black, White, Black 2 and White 2: battle buttons that look like part of the battle</strong> (thanks CharizardMT), and the <strong>HG-Engine Mega Evolution button</strong> in its place beside the moves (Heartfelt Gold and others).</li>
+<li><strong>iPhone and iPad: the game list turns with your device</strong>, landscape too (it was stuck upright). Games stay sideways.</li>
+<li><strong>The Companion no longer costs frame rate</strong>: its frosted glass is off by default (turn it back on with Frosted Glass).</li>
+<li><strong>The Companion window keeps clear of your HP box</strong> in battles.</li>
+<li><strong>Battle Info</strong> says when a game's battles can't be read yet, instead of "No Battle".</li>
+<li><strong>Android, second display</strong>: the DS screen there now keeps up with the game, and the Companion there no longer stutters.</li>
+<li><strong>Aspect Ratio</strong> can now be set from the launcher's Display settings too.</li>
+<li><strong>Sun and Moon battle buttons</strong> for the DS games.</li>
+<li><strong>Touch-only screens with a controller</strong> in Diamond, Pearl, Platinum, Black and White (Poffins, Underground, contests, seals, Musical, Trainer Card), and bigger touch screens for Poffin cooking, the Musical and contests.</li>
+<li><strong>Battle buttons in other languages</strong> no longer split long labels (thanks a1ex).</li>
+<li><strong>HeartGold and SoulSilver: the Trainer Card shows its badges</strong> beside the card in widescreen, as Platinum's does.</li>
+<li><strong>Diamond, Pearl and Platinum: the Underground in the one-screen view</strong> shows the world widened across the screen with the radar's map in a corner, so you can see yourself.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li>3DS: no more crash or black screen at 60 fps on Android (#167), Android audio hitches fixed (#157), and smoother on AMD and Intel graphics on Windows (#160)</li>
+<li>3DS: battle platforms no longer black on NVIDIA graphics on Windows</li>
+<li>Online play: the DS games can connect again with a custom DNS such as Wiimmfi (#149)</li>
+<li>Shimmering pixels on screens the DS picture doesn't divide into evenly, like the Steam Deck (#69)</li>
+<li>GBA widescreen: the START menu sits at the wide picture's edge (#131)</li>
+<li>ROM hacks with another region's game code now play (#134)</li>
+<li>4:3 screens: the launcher's pages fit (#144)</li>
+<li>Linux AppImage and Steam Deck: ROMs beside the AppImage are found (#150)</li>
+<li>The game list shows Pokémon games only (#152)</li>
+<li>iPhone: the game list keeps clear of the Dynamic Island and home bar (#153)</li>
+<li>Fast forward stays on while you walk in Black, White, Black 2 and White 2 (#156)</li>
+<li>Trainer battle party balls no longer stretch in widescreen (#159)</li>
+<li>GBA ROM hacks that can't take the widescreen patch now play as they are (#163)</li>
+<li>A combined Pokédex in the Hub across all your saves (#165)</li>
+<li>iPhone and iPad: a controller's B no longer opens the menu, and the D-pad moves once per press (#166)</li>
+</ul>
+<h2>Thanks</h2>
+<ul>
+<li><strong>CharizardMT (GreninjaMaster89)</strong>: the Black and White battle buttons, the HG-Engine Mega Evolution button and the HeartGold and SoulSilver layout fixes</li>
+<li><strong>meltingmagnetz</strong>: help with the Pokédex</li>
+<li><strong>Jeezer</strong>: the tidy folders idea</li>
+<li><strong>a1ex</strong>: battle button labels in other languages</li>
+<li>Everyone who reported bugs and tested</li>
+</ul></article>
+<div class="pager" style="margin-top:16px"><a class="btn" href="/releases/1.6/">Newer: FullDex 1.6</a><a class="btn" href="/releases/1.4/">Older: FullDex 1.4</a></div>
+</main>
+<footer><div class="wrap">
+  <p>FullDex is an independent community project, not affiliated with Nintendo, Creatures, GAME FREAK or The Pok&eacute;mon Company. Play only games you own.</p>
+  <nav><a href="/">Home</a><a href="/guide/">Setup guide</a><a href="/docs/">Docs</a><a href="/compatibility/">Compatibility</a><a href="/releases/">Releases</a><a href="https://github.com/mamesj/fulldex">GitHub</a><a href="https://discord.gg/pnGeMYyJR">Discord</a><a href="/privacy/">Privacy Policy</a></nav>
+</div></footer>
+<script src="/assets/theme.js" defer></script>
+</body>
+</html>

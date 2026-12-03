@@ -1,0 +1,35 @@
+{
+  "name": "FullDex",
+  "identifier": "uk.co.fulldex.source",
+  "subtitle": "Your handheld classics on one widescreen at 60 fps.",
+  "description": "The official FullDex source for AltStore and SideStore. FullDex plays your own DS and GBA game dumps on one wide screen at 60 fps. No games are included.",
+  "website": "https://fulldex.co.uk",
+  "iconURL": "https://fulldex.co.uk/assets/icon-512.png",
+  "tintColor": "7fc3ff",
+  "apps": [
+    {
+      "name": "FullDex",
+      "bundleIdentifier": "io.github.mamesj.pokemonds",
+      "developerName": "mamesj",
+      "subtitle": "DS and GBA games on one wide screen at 60 fps.",
+      "localizedDescription": "FullDex plays your own DS and GBA game dumps on one wide screen at 60 fps, with the Companion, FullDex Nav, Free Flight, cheats, save states and RetroAchievements. Bring your own games: none are included. Put your ROMs in the Files app: On My iPhone > Pokemon Fulldex > roms.",
+      "iconURL": "https://fulldex.co.uk/assets/icon-512.png",
+      "tintColor": "7fc3ff",
+      "category": "games",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-11-26",
+          "localizedDescription": "FullDex 1.8. What changed: https://fulldex.co.uk/releases/1.8/",
+          "downloadURL": "https://github.com/mamesj/fulldex/releases/download/v1.8.0/pokemon-ds-wide-ios.ipa",
+          "size": 14168030,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": { "entitlements": [], "privacy": {} }
+    }
+  ],
+  "news": []
+}
