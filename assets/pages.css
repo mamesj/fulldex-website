@@ -177,5 +177,6 @@ section.block>p.sub{color:var(--soft);max-width:70ch}
 footer{border-top:1px solid var(--edge);margin-top:40px;padding-block:28px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{color:var(--soft);margin-right:16px}
+footer nav{display:flex;flex-wrap:wrap;row-gap:8px;min-width:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .results[hidden],[hidden]{display:none!important}

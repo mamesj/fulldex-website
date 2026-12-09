@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Update FullDex without losing anything | FullDex</title>
+<meta name="description" content="Updates keep your ROMs, saves and settings. Here&#x27;s how on each device.">
+<meta name="theme-color" content="#0d141b">
+<meta property="og:title" content="Update FullDex without losing anything | FullDex">
+<meta property="og:description" content="Updates keep your ROMs, saves and settings. Here&#x27;s how on each device.">
+<meta property="og:image" content="https://fulldex.co.uk/assets/og.jpg">
+<script>try{if(localStorage.getItem('fd-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+:root{
+  --ground:#0b1118; --ground-2:#111b25; --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.10);
+  --edge:rgba(255,255,255,.16); --edge-hi:rgba(255,255,255,.34); --ink:#f3f7fb; --soft:#c2cfdb; --muted:#8e9fb0;
+  --accent:#7fc3ff; --beta:#ffcf6b;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:20px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(127,195,255,.12),transparent 60%),var(--ground);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px;padding:11px 18px;border-radius:12px;border:1px solid var(--edge-hi);background:var(--glass-2);color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.primary{background:#fff;color:#0b1118;border-color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;color:#e6eef6;word-break:break-word}
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,17,24,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--edge);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:22px;text-decoration:none;color:var(--ink);margin-right:auto}
+header.top a.l{text-decoration:none;font-weight:700;font-size:15px;color:var(--soft)}
+@media (max-width:820px){header.top a.l{display:none}header.top .wrap{gap:10px}}
+.hero{padding-block:56px 28px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:900;font-stretch:112%;line-height:1;margin-top:10px}
+.hero p{color:var(--soft);max-width:62ch;margin-top:16px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.own{margin-top:22px;padding:16px 20px;color:var(--soft);font-size:15px}
+.own b{color:var(--ink)}
+section{padding-block:34px}
+section>h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;font-stretch:110%;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{padding:24px;scroll-margin-top:80px;min-width:0}
+.card h3{font-size:22px;font-weight:900;font-stretch:108%;display:flex;align-items:center;gap:10px}
+.card .need{color:var(--muted);font-size:14px;margin:4px 0 14px}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;position:relative;padding-left:40px;color:var(--soft)}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:rgba(127,195,255,.16);border:1px solid rgba(127,195,255,.45);color:var(--accent);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps b{color:var(--ink)}
+.tip{margin-top:14px;font-size:14px;color:var(--muted)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,207,107,.14);color:var(--beta);border:1px solid rgba(255,207,107,.4)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+td{padding:8px 10px;border-top:1px solid var(--edge);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:700;width:38%}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--edge);margin-top:40px;padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--soft);margin-right:16px}
+.themebtn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--edge-hi);background:var(--glass-2);color:var(--ink);cursor:pointer;padding:0;flex:none}
+.themebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.themebtn .sun{display:none}
+:root[data-theme="light"] .themebtn .sun{display:block}
+:root[data-theme="light"] .themebtn .moon{display:none}
+:root[data-theme="light"]{--ground:#eef3f8;--ground-2:#e2eaf2;--glass:rgba(255,255,255,.75);--glass-2:rgba(255,255,255,.92);--edge:rgba(11,17,24,.13);--edge-hi:rgba(11,17,24,.28);--ink:#0b1118;--soft:#324557;--muted:#5b6d7e;--accent:#0b6bbd;--beta:#9a6200;color-scheme:light}
+:root[data-theme="light"] body{background:radial-gradient(1200px 600px at 80% -10%,rgba(11,107,189,.10),transparent 60%),var(--ground)}
+:root[data-theme="light"] .glass{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(11,17,24,.08)}
+:root[data-theme="light"] header.top{background:rgba(238,243,248,.86)}
+:root[data-theme="light"] .btn:hover{background:#fff}
+:root[data-theme="light"] .btn.primary{background:#0b1118;color:#fff;border-color:#0b1118}
+:root[data-theme="light"] code{background:rgba(11,17,24,.07);color:#16222e}
+
+/* tutorials */
+header.top a.l[aria-current="page"]{color:var(--ink)}
+footer nav{display:flex;flex-wrap:wrap;row-gap:6px}
+.crumbs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.crumbs .tag{margin-left:4px}
+.back{display:inline-block;margin-top:18px;font-weight:800;font-size:15px;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--muted);font-size:14px;font-weight:700}
+.need{margin-top:22px;padding:20px 24px}
+.need h2{font-size:20px;font-weight:900;font-stretch:108%}
+.need ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+.need li+li{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips a{font-size:14px;padding:8px 12px}
+.chips a b{color:var(--accent);margin-right:2px}
+.stepcard{padding:24px;margin-top:16px;scroll-margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stepcard.solo{grid-template-columns:minmax(0,1fr)}
+@media (max-width:760px){.stepcard{grid-template-columns:minmax(0,1fr)}}
+.stepcard .n{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.stepcard h2{font-size:24px;font-weight:900;font-stretch:108%;margin:4px 0 10px}
+.stepcard .body{color:var(--soft)}
+.stepcard .body p+p,.stepcard .body p+div,.stepcard .body div+p,.stepcard .body p+ul,.stepcard .body ul+p{margin-top:10px}
+.stepcard .body b{color:var(--ink)}
+.stepcard .body ul{margin:8px 0 0;padding-left:20px}
+.note,.warn{padding:10px 14px;border-radius:12px;font-size:15px}
+.note{background:rgba(127,195,255,.10);border:1px solid rgba(127,195,255,.35)}
+.warn{background:rgba(255,207,107,.10);border:1px solid rgba(255,207,107,.40)}
+figure.shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:var(--ground-2);aspect-ratio:16/9;display:grid;place-items:center}
+figure.shot img,figure.shot video{width:100%;height:100%;object-fit:cover;display:block}
+figure.shot.fit{aspect-ratio:auto;background:#191919}
+figure.shot.fit img{height:auto;object-fit:contain}
+figure.shot a{display:block;height:100%;cursor:zoom-in}
+figure.shot.pending{border-style:dashed;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+figure.shot.pending b{display:block;color:var(--soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tips{margin-top:16px;padding:20px 24px}
+.tips h2{font-size:20px;font-weight:900;font-stretch:108%}
+.tips ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+.tips li+li{margin-top:6px}
+.tips b{color:var(--ink)}
+.done{margin-top:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.done p{color:var(--soft)}
+.tgroup{margin-top:34px}
+.tgroup h2{font-size:clamp(24px,3vw,32px);font-weight:900;font-stretch:110%;margin:6px 0 14px}
+a.tcard{display:flex;flex-direction:column;gap:8px;padding:22px;text-decoration:none;color:var(--ink);min-width:0}
+a.tcard:hover{border-color:var(--edge-hi);background:var(--glass-2)}
+a.tcard .cat{display:flex;gap:8px;align-items:center}
+a.tcard h3{font-size:20px;font-weight:900;font-stretch:108%}
+a.tcard p{color:var(--soft);font-size:15px}
+a.tcard .count{margin-top:auto;color:var(--muted);font-size:13px;font-weight:800}
+a.tcard .go{color:var(--accent);font-weight:800;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">FullDex</a>
+  <a class="l" href="/guide/">Setup guide</a>
+  <a class="l" href="/tutorials/" aria-current="page">Tutorials</a>
+  <a class="l" href="/docs/">Docs</a>
+  <a class="l" href="/compatibility/">Compatibility</a>
+  <a class="l" href="/releases/">Releases</a>
+  <a class="l" href="https://github.com/mamesj/fulldex">GitHub</a>
+  <button class="themebtn" type="button" aria-label="Switch to light" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  <a class="btn primary" href="/#download">Download</a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div class="crumbs"><span class="eyebrow">Tutorial · Updates</span></div>
+  <h1>Update FullDex without losing anything</h1>
+  <p>Updates keep your ROMs, saves and settings. Here's how on each device.</p>
+  <div class="meta"><span>4 steps · 1 screenshot</span><span>A few minutes</span></div>
+  <a class="back" href="../">◀ All tutorials</a>
+  <div class="need glass"><h2>What you need</h2><ul><li>A copy of your <code>saves</code> folder somewhere safe, just in case.</li></ul></div>
+  <div class="chips"><a class="btn" href="#step-1"><b>1.</b> From inside FullDex</a><a class="btn" href="#step-2"><b>2.</b> PC by hand</a><a class="btn" href="#step-3"><b>3.</b> Switch</a><a class="btn" href="#step-4"><b>4.</b> Android and iPhone</a></div>
+</div>
+<section><div class="wrap">
+<article class="stepcard glass" id="step-1">
+  <div><span class="n">Step 1</span><h2>From inside FullDex</h2><div class="body"><p>The game list checks for updates when it opens: choose <b>INSTALL</b>. Or <b>CHECK FOR UPDATES</b> in the settings any time. Downloads are checked before anything is replaced, and the previous version is kept.</p></div></div>
+  <figure class="shot"><a href="step-1.jpg" title="Open full size"><img src="step-1.jpg" alt="The update prompt with INSTALL and LATER" loading="lazy"></a></figure>
+</article>
+<article class="stepcard glass solo" id="step-2">
+  <div><span class="n">Step 2</span><h2>PC by hand</h2><div class="body"><p>Unpack the new download over the old folder. Or unpack it into a new folder and copy across <code>saves</code>, <code>states</code>, <code>cheats</code> and <code>settings</code>.</p></div></div>
+  
+</article>
+<article class="stepcard glass solo" id="step-3">
+  <div><span class="n">Step 3</span><h2>Switch</h2><div class="body"><p>Unzip the new <code>pokemon-ds-wide-all-switch.zip</code> to the root of the SD card, over the old one. Keep any older one-game folders (like <code>/switch/pokemon-black2-wide/</code>) until the list shows SAVE FOUND for those games.</p></div></div>
+  
+</article>
+<article class="stepcard glass solo" id="step-4">
+  <div><span class="n">Step 4</span><h2>Android and iPhone</h2><div class="body"><p><b>Android:</b> install the new APK <b>over</b> the old one. Never uninstall first: that can delete your saves. <b>iPhone and iPad:</b> sideload the new IPA over the old app.</p></div></div>
+  
+</article>
+<div class="tips glass"><h2>Good to know</h2><ul><li>3DS and native DS builds don't need rebuilding for every update. When their tools change, FullDex fetches the new ones by itself the next time you put a game on a device.</li></ul></div>
+<div class="done glass"><p><b>Stuck?</b> Ask in the <a href="https://discord.gg/pnGeMYyJR">Discord</a> or see <a href="/docs/faq/">Questions</a>.</p><div class="jump" style="margin:0"><a class="btn" href="../import-save/">Bring your own save</a><a class="btn" href="../report-bug/">Report a bug</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>FullDex is an independent community project, not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Play only games you own.</p>
+  <nav><a href="/">Home</a><a href="/#download">Download</a><a href="/tutorials/">Tutorials</a><a href="/docs/">Docs</a><a href="/compatibility/">Compatibility</a><a href="/releases/">Releases</a><a href="https://github.com/mamesj/fulldex">GitHub</a><a href="https://discord.gg/pnGeMYyJR">Discord</a><a href="/privacy/">Privacy Policy</a></nav>
+</div></footer>
+<script src="/assets/theme.js"></script>
+</body>
+</html>
