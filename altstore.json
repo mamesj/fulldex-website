@@ -21,10 +21,10 @@
         {
           "version": "1.0",
           "buildVersion": "1",
-          "date": "2026-11-26",
-          "localizedDescription": "FullDex 1.8. What changed: https://fulldex.co.uk/releases/1.8/",
-          "downloadURL": "https://github.com/mamesj/fulldex/releases/download/v1.8.0/pokemon-ds-wide-ios.ipa",
-          "size": 14168030,
+          "date": "2026-12-14",
+          "localizedDescription": "FullDex 1.9.2. What changed: https://fulldex.co.uk/releases/1.9.2/",
+          "downloadURL": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-ios.ipa",
+          "size": 26865392,
           "minOSVersion": "14.0"
         }
       ],
