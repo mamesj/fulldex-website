@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.9.3",
+          "buildVersion": "10903",
+          "date": "2026-12-15",
+          "localizedDescription": "FullDex 1.9.3. What changed: https://fulldex.co.uk/releases/1.9.3/",
+          "downloadURL": "https://github.com/mamesj/fulldex/releases/download/v1.9.3/pokemon-ds-wide-ios.ipa",
+          "size": 26866883,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "1.0",
           "buildVersion": "1",
           "date": "2026-12-14",
@@ -28,7 +37,10 @@
           "minOSVersion": "14.0"
         }
       ],
-      "appPermissions": { "entitlements": [], "privacy": {} }
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
     }
   ],
   "news": []
